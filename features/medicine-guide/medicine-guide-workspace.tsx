@@ -77,7 +77,7 @@ export function MedicineGuideWorkspace() {
       requestTokenRef.current += 1;
       setLoading(false);
       setError(
-        'Loading the medicine directory timed out after 12 seconds. Please retry or switch to Demo Mode.'
+        'Loading the medicine directory timed out after 12 seconds. Please try again.'
       );
     },
   });
@@ -146,9 +146,7 @@ export function MedicineGuideWorkspace() {
 
   const handleToggleFavorite = (medicine: MedicineGuideItem) => {
     if (!user) {
-      AlertService.warning(
-        'Please sign in (or open Demo Patient Account) to bookmark medicines.'
-      );
+      AlertService.warning('Please sign in to bookmark medicines.');
       return;
     }
 

@@ -9,7 +9,6 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { AuthButtons } from '@/components/auth-buttons';
 import { MedimateBrandMark } from '@/components/icons/medical-icons';
 import { ComfortMenu } from '@/components/layout/comfort-menu';
-import { ApiModeBadge } from '@/components/layout/api-mode-badge';
 import {
   CLINICAL_ROUTES,
   isWorkspaceRoute,
@@ -68,7 +67,6 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-1.5 sm:gap-2">
-          <ApiModeBadge />
           <ComfortMenu />
           <ModeToggle />
 

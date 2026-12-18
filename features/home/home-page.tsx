@@ -266,7 +266,7 @@ export function HomePageView() {
           </h2>
           <p className="mt-3 text-base text-muted-foreground">
             Every feature is organized around clear patient workflows—no clutter,
-            no guesswork, and instant offline Demo Mode when you want to explore.
+            no guesswork, and fast clinical answers when you need them.
           </p>
         </div>
 
@@ -320,7 +320,7 @@ export function HomePageView() {
                 {[
                   'One-click Comfort Mode in the header (Larger Text, High Contrast, Reduced Motion)',
                   'Export clean PDF summaries ready to share with your physician',
-                  'Seamless Auto-Fallback to sample data when your local backend is offline',
+                  'Privacy-first design with sanitized uploads and strict clinical safety notices',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-clinical-safe" />

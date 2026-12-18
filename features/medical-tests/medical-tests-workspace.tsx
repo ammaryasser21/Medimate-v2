@@ -13,7 +13,6 @@ import { LabSummarySkeleton } from '@/components/shared/clinical-skeletons';
 import { SaveButton } from '@/components/save-button';
 import { LabVialIcon } from '@/components/icons/medical-icons';
 import { MedicalTestsService } from '@/lib/api/services/medical-tests.service';
-import { createSampleDocumentImage } from '@/lib/api/mocks/medical-mocks';
 import { readImageFileAsDataUrl } from '@/lib/security/sanitize';
 import { summarizeLabResults } from '@/lib/utils/clinical';
 import { normalizeError } from '@/lib/errors/app-error';
@@ -53,9 +52,7 @@ export function MedicalTestsWorkspace() {
       abortRef.current?.abort();
       setLoading(false);
       setProcessingStage(null);
-      setError(
-        'Lab analysis timed out after 30 seconds. Please try again or switch to Demo Mode.'
-      );
+      setError('Lab analysis timed out after 30 seconds. Please try again.');
     },
   });
 
@@ -96,16 +93,6 @@ export function MedicalTestsWorkspace() {
       setError(appErr.message);
       AlertService.error(appErr.message);
     }
-  };
-
-  const handleLoadSample = () => {
-    setError(null);
-    const sample = createSampleDocumentImage('medical-test');
-    setFile(sample.file);
-    setPreview(sample.previewUrl);
-    AlertService.info(
-      'Sample lab panel loaded. Click "Analyze Lab Report" to inspect biomarker ranges.'
-    );
   };
 
   const handleAnalyze = async () => {
@@ -200,11 +187,9 @@ export function MedicalTestsWorkspace() {
             title="Drop your medical test report here"
             subtitle="We highlight normal, high, low, and critical values clearly."
             analyzeLabel="Analyze Lab Report"
-            sampleLabel="Try Sample Lab Report"
             onSelectFile={handleSelectFile}
             onAnalyze={handleAnalyze}
             onClear={handleClear}
-            onLoadSample={handleLoadSample}
             highlights={[
               { icon: CheckCircle2, text: 'Normal range gauges' },
               { icon: AlertTriangle, text: 'Critical flags' },
@@ -326,7 +311,7 @@ export function MedicalTestsWorkspace() {
                 <EmptyState
                   icon={<LabVialIcon size={24} />}
                   title="No lab report analyzed yet"
-                  description='Upload a blood test image on the left or click "Try Sample Lab Report" to preview biomarker gauges.'
+                  description="Upload a clear photo of your medical test report on the left to inspect biomarker ranges."
                 />
               </div>
             )}

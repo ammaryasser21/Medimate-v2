@@ -34,9 +34,9 @@ export const APP_CONFIG = {
   ),
   defaultApiMode: (
     process.env.NEXT_PUBLIC_API_MODE === 'demo' ||
-    process.env.NEXT_PUBLIC_API_MODE === 'live'
+    process.env.NEXT_PUBLIC_API_MODE === 'auto'
       ? process.env.NEXT_PUBLIC_API_MODE
-      : 'auto'
+      : 'live'
   ) as ApiModePreference,
   requestTimeoutMs: 12000,
   aiRequestTimeoutMs: 35000,

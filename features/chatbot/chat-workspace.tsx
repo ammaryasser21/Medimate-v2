@@ -96,7 +96,7 @@ export function ChatWorkspace() {
     onHardTimeout: () => {
       cancelPending();
       AlertService.error(
-        'AI response timed out after 25 seconds. Please retry or switch to Demo Mode.'
+        'AI response timed out after 25 seconds. Please try again.'
       );
     },
   });

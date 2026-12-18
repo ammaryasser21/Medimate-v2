@@ -35,7 +35,7 @@ export function SaveButton({
 
     if (!isAuthenticated || !getUserId() || !user?.email) {
       AlertService.warning(
-        'Please sign in (or click "Try Demo Patient" on Sign In) to save items to your Health Record.'
+        'Please sign in to save items to your Health Record.'
       );
       return;
     }

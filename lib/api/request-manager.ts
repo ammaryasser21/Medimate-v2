@@ -35,7 +35,7 @@ export async function withHardTimeout<T>(
       onTimeout?.();
       reject(
         new AppError(
-          `Request timed out after ${Math.round(timeoutMs / 1000)}s. Please try again or switch to Demo Mode.`,
+          `Request timed out after ${Math.round(timeoutMs / 1000)}s. Please try again.`,
           'TIMEOUT',
           { recoverable: true }
         )

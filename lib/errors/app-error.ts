@@ -89,7 +89,7 @@ export function normalizeError(
 
     if (!error.response) {
       return new AppError(
-        'Unable to reach the medical service right now. Check your connection or switch to Demo Mode.',
+        'Unable to reach the medical service right now. Please check your connection and try again.',
         'NETWORK_OFFLINE',
         { recoverable: true }
       );

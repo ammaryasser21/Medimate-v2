@@ -18,7 +18,7 @@ import { useHistory } from '@/hooks/use-history';
 import { readImageFileAsDataUrl } from '@/lib/security/sanitize';
 import { exportPatientHealthReportPdf } from '@/lib/utils/pdf-export';
 import { AlertService } from '@/lib/alerts';
-import { Heart, History, Settings, Sparkles, User } from 'lucide-react';
+import { Heart, History, Settings, User } from 'lucide-react';
 
 const VALID_TABS = new Set(['personal', 'history', 'favorites', 'settings']);
 
@@ -36,7 +36,6 @@ export function ProfileWorkspace() {
     isAuthenticated,
     isDemoSession,
     isLoading: authLoading,
-    loginDemo,
     fetchUserProfile,
     updateUser,
     removeFromFavorites,
@@ -89,24 +88,14 @@ export function ProfileWorkspace() {
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
             Your prescriptions, lab reports, and favorite medications are stored
-            under your private patient account. Want to preview it right now?
+            under your private patient account.
           </p>
           <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
-            <Button
-              size="lg"
-              className="gap-2 rounded-full"
-              onClick={async () => {
-                await loginDemo();
-                AlertService.success(
-                  'Demo patient profile loaded — explore saved prescriptions, lab history, and PDF export!'
-                );
-              }}
-            >
-              <Sparkles className="h-4 w-4" />
-              Open Demo Patient Profile
-            </Button>
-            <Button size="lg" variant="outline" className="rounded-full" asChild>
+            <Button size="lg" className="rounded-full px-7" asChild>
               <Link href="/login">Sign In</Link>
+            </Button>
+            <Button size="lg" variant="outline" className="rounded-full px-7" asChild>
+              <Link href="/register">Create Account</Link>
             </Button>
           </div>
         </Card>

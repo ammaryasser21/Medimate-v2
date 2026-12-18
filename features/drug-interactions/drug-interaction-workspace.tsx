@@ -163,7 +163,7 @@ export function DrugInteractionWorkspace() {
     onHardTimeout: () => {
       clearResults();
       AlertService.error(
-        'Interaction check timed out after 15 seconds. Please retry or switch to Demo Mode.'
+        'Interaction check timed out after 15 seconds. Please try again.'
       );
     },
   });

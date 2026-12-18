@@ -20,15 +20,15 @@ import {
 import { AuthShell } from '@/features/auth/auth-shell';
 import { loginSchema } from '@/lib/validations';
 import { useAuth } from '@/lib/auth';
-import { alerts, AlertService } from '@/lib/alerts';
-import { Eye, EyeOff, Loader2, Lock, Mail, Sparkles } from 'lucide-react';
+import { alerts } from '@/lib/alerts';
+import { Eye, EyeOff, Loader2, Lock, Mail } from 'lucide-react';
 
 type LoginFormValues = z.infer<typeof loginSchema>;
 
 export function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
   const router = useRouter();
-  const { login, loginDemo, isLoading } = useAuth();
+  const { login, isLoading } = useAuth();
 
   const form = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
@@ -54,18 +54,6 @@ export function LoginForm() {
           ? err.message
           : 'Invalid credentials. Please check your email and password.';
       alerts.auth.loginError(msg);
-    }
-  };
-
-  const handleDemoLogin = async () => {
-    try {
-      await loginDemo();
-      AlertService.success(
-        'Signed in as Sarah Mitchell (Demo Patient). You can now test saved history, favorites, and PDF reports!'
-      );
-      router.push('/profile');
-    } catch {
-      AlertService.error('Could not start demo patient session.');
     }
   };
 
@@ -173,29 +161,6 @@ export function LoginForm() {
           </Button>
         </form>
       </Form>
-
-      <div className="relative">
-        <div className="absolute inset-0 flex items-center">
-          <span className="w-full border-t border-border" />
-        </div>
-        <div className="relative flex justify-center text-xs uppercase">
-          <span className="bg-card px-2.5 text-muted-foreground">
-            Testing without local backend?
-          </span>
-        </div>
-      </div>
-
-      <Button
-        type="button"
-        variant="outline"
-        size="lg"
-        className="w-full gap-2 rounded-xl border-primary/30 bg-primary-soft/50 text-primary hover:bg-primary-soft"
-        onClick={handleDemoLogin}
-        disabled={isLoading}
-      >
-        <Sparkles className="h-4 w-4" />
-        Continue with Demo Patient Account
-      </Button>
 
       <p className="text-center text-sm text-muted-foreground">
         New to Medimate?{' '}

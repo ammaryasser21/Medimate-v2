@@ -14,7 +14,6 @@ import { PrescriptionSkeleton } from '@/components/shared/clinical-skeletons';
 import { SaveButton } from '@/components/save-button';
 import { RxScanIcon } from '@/components/icons/medical-icons';
 import { PrescriptionService } from '@/lib/api/services/prescription.service';
-import { createSampleDocumentImage } from '@/lib/api/mocks/medical-mocks';
 import { readImageFileAsDataUrl } from '@/lib/security/sanitize';
 import { exportPrescriptionReportPdf } from '@/lib/utils/pdf-export';
 import { normalizeError } from '@/lib/errors/app-error';
@@ -56,9 +55,7 @@ export function PrescriptionWorkspace() {
       abortRef.current?.abort();
       setLoading(false);
       setProcessingStage(null);
-      setError(
-        'Analysis timed out after 30 seconds. Please try again or switch to Demo Mode.'
-      );
+      setError('Analysis timed out after 30 seconds. Please try again.');
     },
   });
 
@@ -93,16 +90,6 @@ export function PrescriptionWorkspace() {
       setError(appErr.message);
       AlertService.error(appErr.message);
     }
-  };
-
-  const handleLoadSample = () => {
-    setError(null);
-    const sample = createSampleDocumentImage('prescription');
-    setFile(sample.file);
-    setPreview(sample.previewUrl);
-    AlertService.info(
-      'Sample prescription loaded. Click "Analyze Prescription" to see extracted medications.'
-    );
   };
 
   const handleAnalyze = async () => {
@@ -205,11 +192,9 @@ export function PrescriptionWorkspace() {
             title="Drop your prescription photo here"
             subtitle="Clear lighting helps extract every dosage accurately."
             analyzeLabel="Analyze Prescription"
-            sampleLabel="Try Sample Rx"
             onSelectFile={handleSelectFile}
             onAnalyze={handleAnalyze}
             onClear={handleClear}
-            onLoadSample={handleLoadSample}
             highlights={[
               { icon: Pill, text: 'Medication names' },
               { icon: Info, text: 'Dosage & strength' },
@@ -301,7 +286,7 @@ export function PrescriptionWorkspace() {
                 <EmptyState
                   icon={<RxScanIcon size={24} />}
                   title="Waiting for a prescription"
-                  description='Upload a clear photo on the left or click "Try Sample Rx" to preview structured dosage cards.'
+                  description="Upload a clear photo of your prescription on the left to extract structured medication cards."
                 />
               </div>
             )}
