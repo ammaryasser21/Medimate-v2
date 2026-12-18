@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import type { PatientUser } from '@/lib/types/medical';
-import { isSafeImageDataUrl } from '@/lib/security/sanitize';
+import { getSafeProfileImageSrc } from '@/lib/security/sanitize';
 import { Camera, Clock, FileDown, Pencil, Sparkles } from 'lucide-react';
 
 interface ProfileHeaderProps {
@@ -38,15 +38,17 @@ export function ProfileHeader({
     ? new Date(user.createdAt).getFullYear()
     : new Date().getFullYear();
 
+  const avatarSrc = getSafeProfileImageSrc(user.profileImage);
+
   return (
     <Card className="clinical-surface overflow-hidden rounded-3xl">
       <div className="bg-primary p-5 text-primary-foreground sm:p-8">
         <div className="flex flex-col items-center gap-5 md:flex-row md:items-center">
           <div className="relative shrink-0">
             <Avatar className="h-20 w-20 border-4 border-white/25 shadow-md sm:h-24 sm:w-24">
-              {isSafeImageDataUrl(user.profileImage) && (
+              {avatarSrc && (
                 <AvatarImage
-                  src={user.profileImage}
+                  src={avatarSrc}
                   alt={user.username || 'Patient avatar'}
                 />
               )}

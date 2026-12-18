@@ -14,7 +14,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useAuth } from '@/lib/auth';
-import { isSafeImageDataUrl } from '@/lib/security/sanitize';
+import { getSafeProfileImageSrc } from '@/lib/security/sanitize';
 import { AlertService } from '@/lib/alerts';
 import { Heart, History, LogOut, Settings, User } from 'lucide-react';
 
@@ -37,6 +37,8 @@ export function UserNav() {
     router.push('/');
   };
 
+  const avatarSrc = getSafeProfileImageSrc(user.profileImage);
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -46,8 +48,8 @@ export function UserNav() {
           aria-label="Open patient account menu"
         >
           <Avatar className="h-7 w-7 border border-primary/20">
-            {isSafeImageDataUrl(user.profileImage) && (
-              <AvatarImage src={user.profileImage} alt={user.username || 'Patient'} />
+            {avatarSrc && (
+              <AvatarImage src={avatarSrc} alt={user.username || 'Patient'} />
             )}
             <AvatarFallback className="bg-primary-soft text-xs font-semibold text-primary">
               {initials}

@@ -9,16 +9,18 @@ export interface FavoriteMedicine {
   reviews: number;
 }
 
+export type UserRole = 'User' | 'Admin';
+
 export interface PatientUser {
-  id: string;
   _id: string;
   username?: string;
   email: string;
-  phone?: string;
   gender?: 'Male' | 'Female';
   profileImage?: string;
-  Role?: string;
+  bio?: string;
+  Role?: UserRole;
   createdAt?: string;
+  updatedAt?: string;
   favorites?: FavoriteMedicine[];
 }
 

@@ -18,13 +18,13 @@ export const delay = (ms: number) =>
   new Promise((resolve) => setTimeout(resolve, ms));
 
 export const DEMO_USER: PatientUser = {
-  id: 'demo-patient-001',
   _id: 'demo-patient-001',
   username: 'Sarah Mitchell',
   email: 'sarah.patient@medimate.health',
-  phone: '+1 (555) 234-8910',
+  bio: 'Focused on preventive care, heart health, and consistent daily medication tracking.',
+  profileImage: '',
   gender: 'Female',
-  Role: 'Patient',
+  Role: 'User',
   createdAt: '2025-03-14T10:00:00.000Z',
   favorites: [
     {
@@ -53,9 +53,9 @@ export const DEMO_USER: PatientUser = {
 export function createDemoToken(user: PatientUser): string {
   const payload = btoa(
     JSON.stringify({
-      userId: user.id,
+      userId: user._id,
       email: user.email,
-      Role: user.Role || 'Patient',
+      Role: user.Role || 'User',
       iat: Math.floor(Date.now() / 1000),
       exp: Math.floor(Date.now() / 1000) + 60 * 60 * 24 * 7,
     })

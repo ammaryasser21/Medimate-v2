@@ -6,7 +6,18 @@ import {
   invalidateApiCache,
 } from '@/lib/api/request-manager';
 import { AppError, normalizeError } from '@/lib/errors/app-error';
+import {
+  readImageFileAsDataUrl,
+  validateMedicalImageFile,
+} from '@/lib/security/sanitize';
 import { tokenStorage } from '@/lib/security/token-storage';
+import {
+  assertValidObjectId,
+  isValidObjectId,
+  normalizeUser,
+  persistLocalStorageUserId,
+  resolveObjectId,
+} from '@/lib/security/user-id';
 import type { PatientUser } from '@/lib/types/medical';
 
 export interface LoginPayload {
@@ -21,6 +32,68 @@ export interface RegisterPayload {
   gender: 'Male' | 'Female';
 }
 
+export interface ProfileUpdatePayload {
+  username?: string;
+  email?: string;
+  bio?: string;
+}
+
+export interface ChangePasswordPayload {
+  currentPassword: string;
+  newPassword: string;
+  confirmPassword?: string;
+}
+
+function isDemoSessionToken(): boolean {
+  const token = tokenStorage.get();
+  return Boolean(token && token.startsWith('demo.'));
+}
+
+function extractUserPayload(
+  responseData: unknown
+): (Partial<PatientUser> & Record<string, unknown>) | null {
+  if (!responseData || typeof responseData !== 'object') return null;
+  const record = responseData as Record<string, unknown>;
+  const candidate = record.Data ?? record.data ?? record.user;
+  if (candidate && typeof candidate === 'object') {
+    return candidate as Partial<PatientUser> & Record<string, unknown>;
+  }
+  return null;
+}
+
+function sanitizeProfileUpdatePayload(
+  updates: ProfileUpdatePayload
+): ProfileUpdatePayload {
+  const sanitized: ProfileUpdatePayload = {};
+
+  if (typeof updates.username === 'string') {
+    const trimmed = updates.username.trim();
+    if (trimmed.length > 0) {
+      sanitized.username = trimmed;
+    }
+  }
+
+  if (typeof updates.email === 'string') {
+    const trimmed = updates.email.trim().toLowerCase();
+    if (trimmed.length > 0) {
+      sanitized.email = trimmed;
+    }
+  }
+
+  if (typeof updates.bio === 'string') {
+    sanitized.bio = updates.bio.trim().slice(0, 500);
+  }
+
+  return sanitized;
+}
+
+function resolveLiveObjectId(userId?: string | null): string {
+  const candidate = isValidObjectId(userId)
+    ? userId.trim()
+    : resolveObjectId(null);
+  return assertValidObjectId(candidate);
+}
+
 export const AuthService = {
   async login(
     payload: LoginPayload
@@ -29,11 +102,12 @@ export const AuthService = {
       async () => {
         try {
           const response = await authHttpClient.post('/login', {
-            email: payload.email.trim(),
+            email: payload.email.trim().toLowerCase(),
             password: payload.password,
           });
           if (response.data?.Status === 'Success' && response.data?.Data?.token) {
-            const token = String(response.data.Data.token);
+            const loginData = response.data.Data as Record<string, unknown>;
+            const token = String(loginData.token);
             const decoded = tokenStorage.decode(token);
             if (!decoded) {
               throw new AppError(
@@ -41,12 +115,21 @@ export const AuthService = {
                 'UNAUTHORIZED'
               );
             }
-            const partialUser: PatientUser = {
-              id: decoded.userId,
-              _id: decoded.userId,
-              email: decoded.email || payload.email,
-              Role: decoded.Role,
-            };
+
+            const rawId =
+              (isValidObjectId(loginData._id) ? loginData._id.trim() : null) ??
+              (isValidObjectId(loginData.id) ? loginData.id.trim() : null) ??
+              (isValidObjectId(decoded.userId) ? decoded.userId.trim() : null) ??
+              (typeof loginData._id === 'string' ? loginData._id.trim() : null) ??
+              (typeof loginData.id === 'string' ? loginData.id.trim() : null) ??
+              decoded.userId;
+
+            const partialUser = normalizeUser({
+              _id: rawId,
+              email: (decoded.email || payload.email.trim()).toLowerCase(),
+              Role: decoded.Role as PatientUser['Role'],
+            });
+            persistLocalStorageUserId(partialUser._id);
             return { token, user: partialUser };
           }
           throw new AppError(
@@ -59,10 +142,10 @@ export const AuthService = {
       },
       async () => {
         await delay(400);
-        const demoUser: PatientUser = {
+        const demoUser = normalizeUser({
           ...DEMO_USER,
           email: payload.email.trim() || DEMO_USER.email,
-        };
+        });
         return {
           token: createDemoToken(demoUser),
           user: demoUser,
@@ -75,9 +158,10 @@ export const AuthService = {
 
   async loginAsDemoPatient(): Promise<{ token: string; user: PatientUser }> {
     await delay(250);
+    const demoUser = normalizeUser({ ...DEMO_USER });
     return {
-      token: createDemoToken(DEMO_USER),
-      user: { ...DEMO_USER },
+      token: createDemoToken(demoUser),
+      user: demoUser,
     };
   },
 
@@ -89,7 +173,7 @@ export const AuthService = {
         try {
           const response = await authHttpClient.post('/register', {
             username: payload.username.trim(),
-            email: payload.email.trim(),
+            email: payload.email.trim().toLowerCase(),
             password: payload.password,
             gender: payload.gender,
           });
@@ -108,15 +192,15 @@ export const AuthService = {
       },
       async () => {
         await delay(450);
-        const newUser: PatientUser = {
+        const demoId = `demo-user-${Date.now()}`;
+        const newUser = normalizeUser({
           ...DEMO_USER,
-          id: `demo-user-${Date.now()}`,
-          _id: `demo-user-${Date.now()}`,
+          _id: demoId,
           username: payload.username.trim(),
-          email: payload.email.trim(),
+          email: payload.email.trim().toLowerCase(),
           gender: payload.gender,
           createdAt: new Date().toISOString(),
-        };
+        });
         return { user: newUser, token: createDemoToken(newUser) };
       }
     );
@@ -125,12 +209,22 @@ export const AuthService = {
   },
 
   async fetchProfile(
-    userId: string,
+    userId?: string | null,
     options?: { forceRefresh?: boolean }
   ): Promise<PatientUser> {
+    if (isDemoSessionToken()) {
+      await delay(120);
+      const demoId = userId || DEMO_USER._id;
+      return normalizeUser({ ...DEMO_USER, _id: demoId });
+    }
+
+    const cacheId = isValidObjectId(userId)
+      ? userId.trim()
+      : resolveObjectId(null) || userId || 'current';
+
     const result = await executeDeduplicated(
       {
-        key: `profile:${userId}`,
+        key: `profile:${cacheId}`,
         ttlMs: 60_000,
         timeoutMs: 10_000,
         forceRefresh: options?.forceRefresh,
@@ -139,19 +233,16 @@ export const AuthService = {
         withDemoFallback(
           async () => {
             try {
+              const validId = resolveLiveObjectId(userId);
               const response = await authHttpClient.get(
-                `/users/${encodeURIComponent(userId)}`
+                `/users/${encodeURIComponent(validId)}`
               );
-              if (
-                response.data?.Status === 'Success' &&
-                response.data?.Data?._id
-              ) {
-                const raw = response.data.Data;
-                return {
-                  ...raw,
-                  id: raw._id,
-                  _id: raw._id,
-                } as PatientUser;
+              const status = response.data?.Status || response.data?.status;
+              const raw = extractUserPayload(response.data);
+              if (status === 'Success' && raw && raw._id) {
+                const normalized = normalizeUser(raw, { _id: validId });
+                persistLocalStorageUserId(normalized._id);
+                return normalized;
               }
               throw new AppError(
                 'Could not load patient profile.',
@@ -163,7 +254,11 @@ export const AuthService = {
           },
           async () => {
             await delay(180);
-            return { ...DEMO_USER, id: userId, _id: userId };
+            const fallbackId = userId || DEMO_USER._id;
+            return normalizeUser({
+              ...DEMO_USER,
+              _id: fallbackId,
+            });
           }
         )
     );
@@ -172,24 +267,128 @@ export const AuthService = {
   },
 
   async updateProfile(
-    updates: Partial<PatientUser>
+    userId: string | null | undefined,
+    updates: ProfileUpdatePayload
   ): Promise<Partial<PatientUser>> {
-    const result = await withDemoFallback(
+    const body = sanitizeProfileUpdatePayload(updates);
+
+    if (isDemoSessionToken()) {
+      await delay(200);
+      invalidateApiCache('profile:');
+      return body;
+    }
+
+    const result = await withDemoFallback<Partial<PatientUser>>(
       async () => {
         try {
-          const response = await authHttpClient.put('/users/profile', updates);
-          return (response.data?.user || updates) as Partial<PatientUser>;
+          const validId = resolveLiveObjectId(userId);
+          const response = await authHttpClient.patch(
+            `/users/${encodeURIComponent(validId)}`,
+            body
+          );
+          const raw = extractUserPayload(response.data);
+          const normalized = normalizeUser(
+            raw ?? { _id: validId, ...body },
+            { _id: validId }
+          );
+          persistLocalStorageUserId(normalized._id);
+          return normalized;
         } catch (err) {
           throw normalizeError(err, 'Failed to update profile.');
         }
       },
       async () => {
         await delay(250);
-        return updates;
+        return body;
       }
     );
 
     invalidateApiCache('profile:');
+    return result.data;
+  },
+
+  async uploadProfileImage(
+    userId: string | null | undefined,
+    file: File
+  ): Promise<Partial<PatientUser>> {
+    validateMedicalImageFile(file);
+
+    if (isDemoSessionToken()) {
+      const safeDataUrl = await readImageFileAsDataUrl(file);
+      await delay(200);
+      invalidateApiCache('profile:');
+      return { profileImage: safeDataUrl };
+    }
+
+    const result = await withDemoFallback<Partial<PatientUser>>(
+      async () => {
+        try {
+          const validId = resolveLiveObjectId(userId);
+          const formData = new FormData();
+          formData.append('profileImage', file);
+
+          const response = await authHttpClient.put(
+            `/users/${encodeURIComponent(validId)}`,
+            formData
+          );
+          const raw = extractUserPayload(response.data);
+          if (raw) {
+            const normalized = normalizeUser(raw, { _id: validId });
+            persistLocalStorageUserId(normalized._id);
+            return normalized;
+          }
+          throw new AppError(
+            'Could not update profile photo.',
+            'SERVER_ERROR'
+          );
+        } catch (err) {
+          throw normalizeError(err, 'Unable to update profile photo.');
+        }
+      },
+      async () => {
+        const safeDataUrl = await readImageFileAsDataUrl(file);
+        await delay(250);
+        return { profileImage: safeDataUrl };
+      }
+    );
+
+    invalidateApiCache('profile:');
+    return result.data;
+  },
+
+  async changePassword(
+    userId: string | null | undefined,
+    payload: ChangePasswordPayload
+  ): Promise<{ message: string }> {
+    if (isDemoSessionToken()) {
+      await delay(250);
+      return { message: 'Password updated successfully.' };
+    }
+
+    const result = await withDemoFallback(
+      async () => {
+        try {
+          const validId = resolveLiveObjectId(userId);
+          const response = await authHttpClient.put(
+            `/users/changepassword/${encodeURIComponent(validId)}`,
+            payload
+          );
+          return {
+            message:
+              (typeof response.data?.message === 'string' &&
+                response.data.message) ||
+              'Password updated successfully.',
+          };
+        } catch (err) {
+          throw normalizeError(err, 'Failed to change password.');
+        }
+      },
+      async () => {
+        await delay(250);
+        return { message: 'Password updated successfully.' };
+      }
+    );
+
     return result.data;
   },
 };

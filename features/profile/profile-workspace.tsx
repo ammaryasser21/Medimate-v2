@@ -15,7 +15,7 @@ import { FavoritesTab } from '@/features/profile/favorites-tab';
 import { SettingsTab } from '@/features/profile/settings-tab';
 import { useAuth } from '@/lib/auth';
 import { useHistory } from '@/hooks/use-history';
-import { readImageFileAsDataUrl } from '@/lib/security/sanitize';
+import { isValidObjectId } from '@/lib/security/user-id';
 import { exportPatientHealthReportPdf } from '@/lib/utils/pdf-export';
 import { AlertService } from '@/lib/alerts';
 import { Heart, History, Settings, User } from 'lucide-react';
@@ -38,6 +38,7 @@ export function ProfileWorkspace() {
     isLoading: authLoading,
     fetchUserProfile,
     updateUser,
+    uploadProfileImage,
     removeFromFavorites,
     logout,
     getUserId,
@@ -57,7 +58,7 @@ export function ProfileWorkspace() {
     if (!isAuthenticated || !userId) return;
 
     const tasks: Array<Promise<unknown>> = [loadHistory()];
-    if (!isDemoSession) {
+    if (!isDemoSession && isValidObjectId(userId)) {
       tasks.push(fetchUserProfile(userId));
     }
     void Promise.allSettled(tasks);
@@ -104,8 +105,7 @@ export function ProfileWorkspace() {
 
   const handleAvatarSelect = async (file: File) => {
     try {
-      const safeDataUrl = await readImageFileAsDataUrl(file);
-      await updateUser({ profileImage: safeDataUrl });
+      await uploadProfileImage(file);
       AlertService.success('Profile photo updated.');
     } catch (err) {
       AlertService.error(
@@ -191,7 +191,11 @@ export function ProfileWorkspace() {
                 onCancelEdit={() => setIsEditing(false)}
                 onSubmit={async (values) => {
                   try {
-                    await updateUser(values);
+                    await updateUser({
+                      username: values.username,
+                      email: values.email,
+                      bio: values.bio ?? '',
+                    });
                     AlertService.success('Profile details updated.');
                     setIsEditing(false);
                   } catch (err) {

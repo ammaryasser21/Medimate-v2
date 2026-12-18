@@ -46,7 +46,7 @@ Authenticates an existing patient and returns a signed JWT.
 {
   "userId": "665f1c9a2e1a9d0012345678",
   "email": "sarah.patient@medimate.health",
-  "Role": "Patient",
+  "Role": "User",
   "iat": 1734500000,
   "exp": 1735104800
 }
@@ -56,7 +56,9 @@ Authenticates an existing patient and returns a signed JWT.
 {
   "Status": "Success",
   "Data": {
-    "token": "<JWT>"
+    "id": "665f1c9a2e1a9d0012345678",
+    "token": "<JWT>",
+    "expirationDate": "2026-12-26T00:00:00.000Z"
   }
 }
 ```
@@ -92,7 +94,7 @@ Registers a new patient account.
 ---
 
 ### 2.3 `GET /users/:userId` *(Protected — Cached 60s, Deduplicated)*
-Fetches the patient's profile. Executed **in parallel** with `GET /history` on login and `/profile` mount.
+Fetches the patient's profile. `:userId` must be a valid 24-character hex MongoDB ObjectId. Executed **in parallel** with `GET /history` on login and `/profile` mount.
 
 - **Response (`200 OK`)**
 ```json
@@ -102,10 +104,10 @@ Fetches the patient's profile. Executed **in parallel** with `GET /history` on l
     "_id": "665f1c9a2e1a9d0012345678",
     "username": "Sarah Mitchell",
     "email": "sarah.patient@medimate.health",
-    "phone": "+1 (555) 234-8910",
+    "bio": "Focused on preventive care and heart health.",
     "gender": "Female",
-    "profileImage": "data:image/png;base64,...",
-    "Role": "Patient",
+    "profileImage": "https://cdn.example.com/avatars/sarah.png",
+    "Role": "User",
     "createdAt": "2025-03-14T10:00:00.000Z",
     "favorites": [
       {
@@ -125,31 +127,53 @@ Fetches the patient's profile. Executed **in parallel** with `GET /history` on l
 
 ---
 
-### 2.4 `PUT /users/profile` *(Protected — Invalidates `profile:` cache)*
-Updates editable patient profile fields (`username`, `email`, `phone`, `profileImage`).
+### 2.4 `PATCH /users/:userId` *(Protected — Invalidates `profile:` cache)*
+Updates editable patient profile fields (`username`, `email`, `bio`). `:userId` must be a valid 24-character hex MongoDB ObjectId.
 
-- **Request Body** *(partial updates supported)*
+- **Request Body** *(partial updates supported; empty strings for `username` and `email` are omitted)*
 ```json
 {
   "username": "Sarah Mitchell",
   "email": "sarah.patient@medimate.health",
-  "phone": "+1 (555) 234-8910",
-  "profileImage": "data:image/jpeg;base64,..."
+  "bio": "Focused on preventive care and heart health."
 }
 ```
 - **Response (`200 OK`)**
 ```json
 {
   "Status": "Success",
-  "user": {
+  "Data": {
     "_id": "665f1c9a2e1a9d0012345678",
     "username": "Sarah Mitchell",
     "email": "sarah.patient@medimate.health",
-    "phone": "+1 (555) 234-8910",
-    "profileImage": "data:image/jpeg;base64,..."
+    "bio": "Focused on preventive care and heart health."
   }
 }
 ```
+
+---
+
+### 2.5 `PUT /users/:userId` *(Protected — Invalidates `profile:` cache)*
+Uploads a profile photo using `multipart/form-data` with field name `profileImage` (no manual `Content-Type` header).
+
+- **Response (`200 OK`)**
+```json
+{
+  "Status": "Success",
+  "Data": {
+    "_id": "665f1c9a2e1a9d0012345678",
+    "username": "Sarah Mitchell",
+    "email": "sarah.patient@medimate.health",
+    "bio": "Focused on preventive care and heart health.",
+    "profileImage": "https://cdn.example.com/avatars/sarah.png"
+  }
+}
+```
+
+---
+
+### 2.6 `PUT /users/changepassword/:userId` *(Protected)*
+Changes the password for the user identified by the 24-character hex MongoDB ObjectId `:userId`.
 
 ---
 

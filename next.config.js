@@ -33,7 +33,15 @@ const medicineImageOrigin = extractOrigin(
 );
 
 const imgSrc = Array.from(
-  new Set(["'self'", 'data:', 'blob:', ...(medicineImageOrigin ? [medicineImageOrigin] : [])])
+  new Set([
+    "'self'",
+    'data:',
+    'blob:',
+    'https:',
+    ...configuredApiOrigins,
+    ...devLocalOrigins,
+    ...(medicineImageOrigin ? [medicineImageOrigin] : []),
+  ])
 ).join(' ');
 
 const scriptSrc = isProduction

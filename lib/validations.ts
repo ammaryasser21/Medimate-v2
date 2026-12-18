@@ -19,7 +19,7 @@ export const registerSchema = z
     username: z
       .string()
       .trim()
-      .min(2, 'Full name must be at least 2 characters')
+      .min(3, 'Full name must be at least 3 characters')
       .max(60, 'Full name must be under 60 characters'),
     email: z.string().trim().email('Please enter a valid email address'),
     gender: z.enum(['Male', 'Female'], {
@@ -49,14 +49,13 @@ export const profileSchema = z.object({
   username: z
     .string()
     .trim()
-    .min(2, 'Name must be at least 2 characters')
-    .max(60, 'Name must be under 60 characters')
-    .regex(/^[a-zA-Z\s'-]+$/, 'Name can only contain letters and spaces'),
+    .min(3, 'Name must be at least 3 characters')
+    .max(60, 'Name must be under 60 characters'),
   email: z.string().trim().email('Please enter a valid email address'),
-  phone: z
+  bio: z
     .string()
     .trim()
-    .max(24, 'Phone number is too long')
+    .max(500, 'Bio must be 500 characters or fewer')
     .optional()
     .or(z.literal('')),
 });

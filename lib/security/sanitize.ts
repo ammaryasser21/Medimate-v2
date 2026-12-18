@@ -45,6 +45,49 @@ export function isSafeImageDataUrl(value: string | undefined | null): boolean {
 }
 
 /**
+ * Resolves a safe profile image URL for rendering in <img>/<AvatarImage>.
+ * Allows validated raster data URLs, HTTPS URLs (HTTP in development),
+ * and relative paths (resolved against the Auth API origin when configured).
+ */
+export function getSafeProfileImageSrc(
+  value: string | undefined | null
+): string | null {
+  if (!value || typeof value !== 'string') return null;
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+
+  if (isSafeImageDataUrl(trimmed)) {
+    return trimmed;
+  }
+
+  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) {
+    if (APP_CONFIG.authApiUrl) {
+      try {
+        const origin = new URL(APP_CONFIG.authApiUrl).origin;
+        return `${origin}${trimmed}`;
+      } catch {
+        return trimmed;
+      }
+    }
+    return trimmed;
+  }
+
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:') {
+      return parsed.toString();
+    }
+    if (!APP_CONFIG.isProduction && parsed.protocol === 'http:') {
+      return parsed.toString();
+    }
+  } catch {
+    return null;
+  }
+
+  return null;
+}
+
+/**
  * Reads an image file safely into a validated raster data URL.
  */
 export function readImageFileAsDataUrl(file: File): Promise<string> {

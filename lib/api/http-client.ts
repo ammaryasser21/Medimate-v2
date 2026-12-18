@@ -6,8 +6,10 @@ import {
 } from '@/lib/config/env';
 import { AppError } from '@/lib/errors/app-error';
 import { tokenStorage } from '@/lib/security/token-storage';
-
-const USER_PROFILE_STORAGE_KEY = 'medimate-user-profile';
+import {
+  clearLocalStorageUserId,
+  USER_PROFILE_STORAGE_KEY,
+} from '@/lib/security/user-id';
 
 type UnauthorizedHandler = () => void;
 let onUnauthorizedCallback: UnauthorizedHandler | null = null;
@@ -18,6 +20,7 @@ export function registerUnauthorizedHandler(handler: UnauthorizedHandler): void 
 
 function handleUnauthorizedResponse(): void {
   tokenStorage.clear();
+  clearLocalStorageUserId();
   onUnauthorizedCallback?.();
 
   if (typeof window !== 'undefined') {
@@ -82,6 +85,15 @@ export function createHttpClient(
       const token = tokenStorage.get();
       if (token && !token.startsWith('demo.') && !tokenStorage.isExpired(token)) {
         config.headers.Authorization = `Bearer ${token}`;
+      }
+
+      // Let the browser set multipart/form-data with boundary automatically for FormData payloads
+      if (typeof FormData !== 'undefined' && config.data instanceof FormData) {
+        if (typeof config.headers?.delete === 'function') {
+          config.headers.delete('Content-Type');
+        } else if (config.headers) {
+          delete (config.headers as Record<string, unknown>)['Content-Type'];
+        }
       }
 
       return config;
