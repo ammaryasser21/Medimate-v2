@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Card } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { PageHeader } from '@/components/shared/page-header';
@@ -37,9 +38,15 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 
-export function PrescriptionWorkspace() {
+interface PrescriptionWorkspaceProps {
+  initialSampleMode?: boolean;
+}
+
+export function PrescriptionWorkspace({
+  initialSampleMode = false,
+}: PrescriptionWorkspaceProps = {}) {
   const searchParams = useSearchParams();
-  const wantsSample = searchParams.get('sample') === '1';
+  const wantsSample = initialSampleMode || searchParams.get('sample') === '1';
   const usingDemo = useApiMode(
     (s) =>
       s.preference === 'demo' || (s.preference === 'auto' && !s.backendReachable)
@@ -47,6 +54,10 @@ export function PrescriptionWorkspace() {
 
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
+  const [sampleDismissed, setSampleDismissed] = useState(false);
+  const [isSampleData, setIsSampleData] = useState<boolean>(
+    () => usingDemo || wantsSample
+  );
   const [results, setResults] = useState<ExtractedMedicine[] | null>(() =>
     usingDemo || wantsSample ? SAMPLE_EXTRACTED_PRESCRIPTION : null
   );
@@ -59,10 +70,17 @@ export function PrescriptionWorkspace() {
   const { savePrescription } = useHistory({ autoLoad: false });
 
   useEffect(() => {
-    if ((usingDemo || wantsSample) && !results && !loading && !file) {
+    if (
+      (usingDemo || wantsSample) &&
+      !sampleDismissed &&
+      !results &&
+      !loading &&
+      !file
+    ) {
       setResults(SAMPLE_EXTRACTED_PRESCRIPTION);
+      setIsSampleData(true);
     }
-  }, [usingDemo, wantsSample, results, loading, file]);
+  }, [usingDemo, wantsSample, sampleDismissed, results, loading, file]);
 
   const { isSlow } = useLoadingTimeout({
     isLoading: loading,
@@ -97,7 +115,10 @@ export function PrescriptionWorkspace() {
 
   const handleSelectFile = async (selectedFile: File) => {
     setError(null);
+    setSampleDismissed(true);
+    setIsSampleData(false);
     setResults(null);
+    setActiveCategory('all');
     try {
       const dataUrl = await readImageFileAsDataUrl(selectedFile);
       setFile(selectedFile);
@@ -120,15 +141,19 @@ export function PrescriptionWorkspace() {
     abortRef.current = controller;
 
     setError(null);
+    setSampleDismissed(true);
+    setIsSampleData(false);
+    setResults(null);
     setLoading(true);
     setProcessingStage('Reading prescription and identifying doses...');
 
     try {
-      const { medicines } = await PrescriptionService.analyzePrescription(
+      const { medicines, source } = await PrescriptionService.analyzePrescription(
         file,
         controller.signal
       );
       setResults(medicines);
+      setIsSampleData(source === 'demo');
       setActiveCategory('all');
       AlertService.success(
         `Detected ${medicines.length} medication${medicines.length === 1 ? '' : 's'} from your prescription.`
@@ -147,7 +172,9 @@ export function PrescriptionWorkspace() {
     abortRef.current?.abort();
     setFile(null);
     setPreview(null);
-    setResults(usingDemo ? SAMPLE_EXTRACTED_PRESCRIPTION : null);
+    setSampleDismissed(true);
+    setIsSampleData(false);
+    setResults(null);
     setError(null);
     setLoading(false);
     setProcessingStage(null);
@@ -155,7 +182,7 @@ export function PrescriptionWorkspace() {
   };
 
   const handleSaveAll = async () => {
-    if (!results) return false;
+    if (!results || isSampleData) return false;
     return savePrescription({
       fileName: file?.name || `prescription_${Date.now()}.png`,
       results: { medicines: results },
@@ -163,6 +190,7 @@ export function PrescriptionWorkspace() {
   };
 
   const handleSaveSingle = async (medicine: ExtractedMedicine) => {
+    if (isSampleData) return false;
     return savePrescription({
       fileName: `${medicine.name}.png`,
       results: { medicines: [medicine] },
@@ -170,7 +198,7 @@ export function PrescriptionWorkspace() {
   };
 
   const handleDownloadPdf = () => {
-    if (!results?.length) return;
+    if (!results?.length || isSampleData) return;
     try {
       exportPrescriptionReportPdf(results, preview);
       AlertService.success('Prescription report PDF downloaded.');
@@ -223,21 +251,35 @@ export function PrescriptionWorkspace() {
         <div className="min-w-0 lg:col-span-7">
           <Card className="clinical-surface flex min-h-[360px] flex-col rounded-2xl p-4 sm:p-6">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <FileText className="h-5 w-5 text-primary" />
                 <h2 className="font-heading text-lg font-semibold">
                   Detected Medications
                 </h2>
+                {isSampleData && results && (
+                  <Badge
+                    variant="outline"
+                    className="rounded-full border-clinical-caution/40 bg-clinical-caution-soft text-[12px] font-semibold text-clinical-caution hover:bg-clinical-caution-soft"
+                  >
+                    Sample data
+                  </Badge>
+                )}
               </div>
 
               {results && (
                 <div className="no-print flex flex-wrap items-center gap-1.5">
-                  <SaveButton onSave={handleSaveAll} />
+                  <SaveButton onSave={handleSaveAll} disabled={isSampleData} />
                   <Button
                     type="button"
                     variant="outline"
                     size="sm"
                     className="h-9 gap-1.5 rounded-lg"
+                    disabled={isSampleData}
+                    title={
+                      isSampleData
+                        ? 'Upload a prescription photo to export PDF'
+                        : 'Download prescription PDF'
+                    }
                     onClick={handleDownloadPdf}
                   >
                     <Download className="h-4 w-4" />
@@ -248,7 +290,15 @@ export function PrescriptionWorkspace() {
                     variant="ghost"
                     size="icon"
                     className="h-9 w-9 rounded-lg"
-                    onClick={() => window.print()}
+                    disabled={isSampleData}
+                    title={
+                      isSampleData
+                        ? 'Upload a prescription photo to print'
+                        : 'Print prescription summary'
+                    }
+                    onClick={() => {
+                      if (!isSampleData) window.print();
+                    }}
                     aria-label="Print prescription summary"
                   >
                     <Printer className="h-4 w-4" />
@@ -265,6 +315,19 @@ export function PrescriptionWorkspace() {
               />
             ) : results ? (
               <div className="space-y-4">
+                {isSampleData && (
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className="flex items-center gap-2 rounded-xl border border-clinical-caution/35 bg-clinical-caution-soft/80 px-3.5 py-2 text-[13px] font-medium text-clinical-caution"
+                  >
+                    <Info className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>
+                      This is an example. Nothing here was read from your photo.
+                    </span>
+                  </div>
+                )}
+
                 {categories.length > 0 && (
                   <Tabs value={activeCategory} onValueChange={setActiveCategory}>
                     <TabsList className="flex h-auto w-full flex-wrap justify-start gap-1 rounded-xl bg-secondary/70 p-1">
@@ -290,6 +353,7 @@ export function PrescriptionWorkspace() {
                       key={medicine.id}
                       medicine={medicine}
                       onSave={() => handleSaveSingle(medicine)}
+                      saveDisabled={isSampleData}
                     />
                   ))}
                 </div>

@@ -4,9 +4,9 @@
 
 @layer base {
   :root {
-    --font-brand: 'Comfortaa', system-ui, -apple-system, sans-serif;
-    --font-heading: 'Comfortaa', system-ui, -apple-system, sans-serif;
-    --font-sans: 'Comfortaa', system-ui, -apple-system, sans-serif;
+    --font-brand: var(--font-comfortaa), system-ui, -apple-system, sans-serif;
+    --font-heading: var(--font-comfortaa), system-ui, -apple-system, sans-serif;
+    --font-sans: var(--font-comfortaa), system-ui, -apple-system, sans-serif;
 
     /* Calm Clinical Teal & Warm Ivory Palette */
     --background: 156 26% 97%;

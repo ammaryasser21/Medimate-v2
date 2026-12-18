@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { MedimateBrandMark } from '@/components/icons/medical-icons';
-import { CheckCircle2, ShieldCheck } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 
 interface AuthShellProps {
   title: string;
@@ -40,9 +40,8 @@ export function AuthShell({
 
         {/* Companion Panel */}
         <div className="relative hidden flex-col justify-between bg-primary p-10 text-primary-foreground lg:col-span-5 lg:flex">
-          <div className="inline-flex w-fit items-center gap-2 rounded-full border border-primary-foreground/20 bg-primary-foreground/10 px-3 py-1 text-[13px] font-medium">
-            <ShieldCheck className="h-3.5 w-3.5" />
-            <span>Protected Patient Space</span>
+          <div className="inline-flex w-fit items-center rounded-full border border-primary-foreground/20 bg-primary-foreground/10 px-3 py-1 text-[13px] font-medium">
+            <span>Patient space</span>
           </div>
 
           <div className="space-y-4">

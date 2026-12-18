@@ -189,6 +189,13 @@ export function DrugInteractionWorkspace() {
   const activeResult =
     result || (usingDemo && !sampleDismissed ? INITIAL_SAMPLE_RESULT : null);
 
+  const screenedCount = activeResult
+    ? (activeResult.primary_drug?.trim() ? 1 : 0) + activeResult.interactions.length
+    : 0;
+  const interactionsFoundCount = activeResult
+    ? activeResult.interactions.filter((item) => item.has_interactions).length
+    : 0;
+
   const primaryWatch = form.watch('primaryDrug');
 
   const handleAddDrug = (name: string) => {
@@ -392,16 +399,18 @@ export function DrugInteractionWorkspace() {
                   <div className="grid grid-cols-2 gap-3">
                     <div className="rounded-2xl border border-primary/20 bg-primary-soft/60 p-4 text-center">
                       <div className="tabular-clinical font-heading text-3xl font-bold text-primary">
-                        {activeResult.summary.total_drugs_checked}
+                        {screenedCount}
                       </div>
                       <div className="mt-0.5 text-[13px] font-medium text-primary">
-                        Medications Screened
+                        {screenedCount === 1
+                          ? 'Medication Screened'
+                          : 'Medications Screened'}
                       </div>
                     </div>
                     <div
                       className={cn(
                         'rounded-2xl border p-4 text-center',
-                        activeResult.summary.drugs_with_interactions > 0
+                        interactionsFoundCount > 0
                           ? 'border-clinical-critical/30 bg-clinical-critical-soft'
                           : 'border-clinical-safe/30 bg-clinical-safe-soft'
                       )}
@@ -409,22 +418,24 @@ export function DrugInteractionWorkspace() {
                       <div
                         className={cn(
                           'tabular-clinical font-heading text-3xl font-bold',
-                          activeResult.summary.drugs_with_interactions > 0
+                          interactionsFoundCount > 0
                             ? 'text-clinical-critical'
                             : 'text-clinical-safe'
                         )}
                       >
-                        {activeResult.summary.drugs_with_interactions}
+                        {interactionsFoundCount}
                       </div>
                       <div
                         className={cn(
                           'mt-0.5 text-[13px] font-medium',
-                          activeResult.summary.drugs_with_interactions > 0
+                          interactionsFoundCount > 0
                             ? 'text-clinical-critical'
                             : 'text-clinical-safe'
                         )}
                       >
-                        Interactions Found
+                        {interactionsFoundCount === 1
+                          ? 'Interaction Found'
+                          : 'Interactions Found'}
                       </div>
                     </div>
                   </div>
@@ -443,12 +454,21 @@ export function DrugInteractionWorkspace() {
               </Card>
 
               <div className="space-y-3.5">
-                {activeResult.interactions.map((item, idx) => (
-                  <InteractionResultCard
-                    key={`${item.drug}-${idx}`}
-                    interaction={item}
-                  />
-                ))}
+                {activeResult.interactions.length > 0 ? (
+                  activeResult.interactions.map((item, idx) => (
+                    <InteractionResultCard
+                      key={`${item.drug}-${idx}`}
+                      interaction={item}
+                    />
+                  ))
+                ) : (
+                  <Card className="rounded-2xl border border-clinical-safe/30 bg-clinical-safe-soft/55 p-5">
+                    <div className="flex items-center gap-2.5 text-[14px] font-medium text-clinical-safe">
+                      <CheckCircle2 className="h-4 w-4 shrink-0" />
+                      <span>No interactions found</span>
+                    </div>
+                  </Card>
+                )}
               </div>
             </>
           ) : (

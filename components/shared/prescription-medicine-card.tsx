@@ -26,6 +26,7 @@ import {
 interface PrescriptionMedicineCardProps {
   medicine: ExtractedMedicine;
   onSave?: () => Promise<boolean>;
+  saveDisabled?: boolean;
 }
 
 function ScheduleIcon({ timeOfDay }: { timeOfDay?: string }) {
@@ -45,6 +46,7 @@ function ScheduleIcon({ timeOfDay }: { timeOfDay?: string }) {
 export function PrescriptionMedicineCard({
   medicine,
   onSave,
+  saveDisabled = false,
 }: PrescriptionMedicineCardProps) {
   const handleCopy = async () => {
     const summary = [
@@ -183,6 +185,7 @@ export function PrescriptionMedicineCard({
             {onSave && (
               <SaveButton
                 onSave={onSave}
+                disabled={saveDisabled}
                 size="sm"
                 variant="ghost"
                 label="Save"

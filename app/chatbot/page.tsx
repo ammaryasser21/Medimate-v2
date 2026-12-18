@@ -1,5 +1,13 @@
 import { Suspense } from 'react';
 import { ChatWorkspace } from '@/features/chatbot/chat-workspace';
+import { createRouteMetadata } from '@/lib/config/metadata';
+
+export const metadata = createRouteMetadata({
+  title: 'Ask Doctor AI',
+  description:
+    'Ask plain-language questions about symptoms, medication doses, and lab test values with Medimate’s clinical assistant.',
+  path: '/chatbot',
+});
 
 export default function ChatbotPage() {
   return (

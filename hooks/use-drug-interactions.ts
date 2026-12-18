@@ -39,14 +39,22 @@ export function useDrugInteractions() {
         controller.signal
       );
       setResult(data);
-      const count = data.summary.drugs_with_interactions;
-      if (count > 0) {
+      const interactionsCount = data.interactions.filter(
+        (item) => item.has_interactions
+      ).length;
+      const screenedCount =
+        (data.primary_drug?.trim() ? 1 : 0) + data.interactions.length;
+      const medLabel =
+        screenedCount === 1 ? 'medication screened' : 'medications screened';
+      if (interactionsCount > 0) {
+        const interactionLabel =
+          interactionsCount === 1 ? 'interaction' : 'interactions';
         AlertService.warning(
-          `Found potential interactions with ${count} of ${data.summary.total_drugs_checked} medications.`
+          `Found ${interactionsCount} potential ${interactionLabel} across ${screenedCount} ${medLabel}.`
         );
       } else {
         AlertService.success(
-          `No known interactions detected across ${data.summary.total_drugs_checked} medications.`
+          `No interactions found across ${screenedCount} ${medLabel}.`
         );
       }
     } catch (err) {
@@ -93,8 +101,14 @@ export function useDrugInteractions() {
     removeRelatedDrug,
     updatePrimaryDrug: setPrimaryDrug,
     setRelatedDrugs,
-    hasInteractions: Boolean(result && result.summary.drugs_with_interactions > 0),
-    totalDrugsChecked: result?.summary.total_drugs_checked ?? 0,
-    drugsWithInteractions: result?.summary.drugs_with_interactions ?? 0,
+    hasInteractions: Boolean(
+      result && result.interactions.some((item) => item.has_interactions)
+    ),
+    totalDrugsChecked: result
+      ? (result.primary_drug?.trim() ? 1 : 0) + result.interactions.length
+      : 0,
+    drugsWithInteractions: result
+      ? result.interactions.filter((item) => item.has_interactions).length
+      : 0,
   };
 }
