@@ -96,7 +96,7 @@ export function FileDropzone({
             <div className="flex w-full min-w-0 flex-col gap-2 sm:flex-row">
               <Button
                 type="button"
-                className="min-w-0 flex-1 overflow-hidden rounded-xl"
+                className="w-full min-w-0 shrink-0 overflow-hidden rounded-xl sm:w-auto sm:flex-1"
                 size="lg"
                 onClick={onAnalyze}
                 disabled={loading}
@@ -114,7 +114,7 @@ export function FileDropzone({
                 type="button"
                 variant="outline"
                 size="lg"
-                className="shrink-0 rounded-xl"
+                className="w-full shrink-0 rounded-xl sm:w-auto"
                 onClick={onClear}
               >
                 {loading ? 'Cancel' : 'Replace'}
