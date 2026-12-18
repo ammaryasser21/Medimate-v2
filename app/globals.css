@@ -1,0 +1,254 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+    /* Calm Clinical Teal & Warm Ivory Palette */
+    --background: 156 26% 97%;
+    --foreground: 189 34% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 189 34% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 189 34% 12%;
+
+    /* Primary: Deep Clinical Teal (#0F766E) */
+    --primary: 175 77% 26%;
+    --primary-foreground: 165 40% 98%;
+    --primary-soft: 168 58% 93%;
+
+    /* Secondary: Soft Botanical Sage Mist */
+    --secondary: 164 28% 93%;
+    --secondary-foreground: 176 62% 22%;
+
+    --muted: 162 20% 93%;
+    --muted-foreground: 188 14% 40%;
+
+    --accent: 168 46% 91%;
+    --accent-foreground: 175 77% 23%;
+
+    --destructive: 347 77% 44%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 165 20% 88%;
+    --input: 165 20% 86%;
+    --ring: 175 77% 26%;
+
+    /* Clinical Semantic Tokens */
+    --clinical-safe: 152 69% 31%;
+    --clinical-safe-soft: 151 64% 94%;
+    --clinical-caution: 35 88% 38%;
+    --clinical-caution-soft: 46 95% 93%;
+    --clinical-critical: 347 77% 44%;
+    --clinical-critical-soft: 352 88% 95%;
+    --clinical-info: 199 84% 34%;
+    --clinical-info-soft: 201 90% 94%;
+
+    --radius: 0.875rem;
+  }
+
+  .dark {
+    /* Low-Glare Night Clinical Slate Teal */
+    --background: 192 34% 7%;
+    --foreground: 166 25% 95%;
+
+    --card: 191 30% 11%;
+    --card-foreground: 166 25% 95%;
+
+    --popover: 191 30% 11%;
+    --popover-foreground: 166 25% 95%;
+
+    /* Primary: Luminous Clinical Mint-Teal */
+    --primary: 173 66% 44%;
+    --primary-foreground: 192 42% 8%;
+    --primary-soft: 177 48% 16%;
+
+    --secondary: 190 24% 16%;
+    --secondary-foreground: 168 42% 86%;
+
+    --muted: 190 22% 16%;
+    --muted-foreground: 178 14% 66%;
+
+    --accent: 185 28% 18%;
+    --accent-foreground: 170 60% 82%;
+
+    --destructive: 348 76% 56%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 190 22% 19%;
+    --input: 190 22% 20%;
+    --ring: 173 66% 44%;
+
+    --clinical-safe: 152 60% 50%;
+    --clinical-safe-soft: 154 42% 15%;
+    --clinical-caution: 38 92% 58%;
+    --clinical-caution-soft: 36 45% 16%;
+    --clinical-critical: 350 84% 62%;
+    --clinical-critical-soft: 348 44% 16%;
+    --clinical-info: 199 82% 58%;
+    --clinical-info-soft: 200 45% 16%;
+  }
+
+  /* Patient Comfort Mode: Larger legible text for patients & seniors */
+  html.comfort-text {
+    font-size: 18px;
+  }
+
+  /* Patient Comfort Mode: High Contrast */
+  html.high-contrast {
+    --border: 180 28% 58%;
+    --muted-foreground: 189 28% 26%;
+  }
+
+  html.dark.high-contrast {
+    --border: 175 34% 42%;
+    --muted-foreground: 166 22% 82%;
+  }
+
+  /* Patient Comfort Mode: Reduced Motion */
+  html.reduce-motion *,
+  html.reduce-motion *::before,
+  html.reduce-motion *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans leading-relaxed;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
+  }
+}
+
+@layer utilities {
+  .clinical-gradient {
+    background: linear-gradient(
+      135deg,
+      hsl(175 77% 24%) 0%,
+      hsl(177 65% 32%) 55%,
+      hsl(168 52% 38%) 100%
+    );
+  }
+
+  .dark .clinical-gradient {
+    background: linear-gradient(
+      135deg,
+      hsl(178 60% 24%) 0%,
+      hsl(175 58% 30%) 60%,
+      hsl(186 48% 22%) 100%
+    );
+  }
+
+  .clinical-surface {
+    @apply bg-card border border-border/80 shadow-soft;
+  }
+
+  .clinical-surface-hover {
+    @apply bg-card border border-border/80 shadow-soft transition-all duration-200 hover:border-primary/40 hover:shadow-elevated;
+  }
+
+  .tabular-clinical {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.45);
+}
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--border)) transparent;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Gentle Patient-Safe Motion */
+@keyframes calm-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes calm-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-up {
+  animation: calm-fade-up 0.35s ease-out both;
+}
+
+.animate-fade-in {
+  animation: calm-fade-in 0.25s ease-out both;
+}
+
+/* Print Styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .container {
+    max-width: 100%;
+    padding: 0;
+  }
+}
