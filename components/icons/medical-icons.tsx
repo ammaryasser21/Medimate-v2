@@ -5,7 +5,7 @@ export interface MedicalIconProps extends React.SVGProps<SVGSVGElement> {
 }
 
 /**
- * Medimate Brand Mark — Bespoke rounded medical cross integrated with a calm heart-pulse wave.
+ * Medimate Brand Mark — Pulse Beacon m: calm dual-beat rhythm wave finishing in a luminous vital dot.
  */
 export function MedimateBrandMark({
   size = 32,
@@ -16,44 +16,37 @@ export function MedimateBrandMark({
     <svg
       width={size}
       height={size}
-      viewBox="0 0 36 36"
+      viewBox="0 0 48 48"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       aria-hidden="true"
       {...props}
     >
-      <rect
-        x="2"
-        y="2"
-        width="32"
-        height="32"
-        rx="10"
-        className="fill-primary"
-      />
-      <rect
-        x="2.75"
-        y="2.75"
-        width="30.5"
-        height="30.5"
-        rx="9.25"
-        stroke="white"
-        strokeOpacity="0.18"
-        strokeWidth="1.5"
-      />
-      {/* Medical Cross Soft Backdrop */}
+      <defs>
+        <linearGradient
+          id="medimate-pulse-beacon-grad"
+          x1="5"
+          y1="24"
+          x2="38"
+          y2="24"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="hsl(var(--primary))" />
+          <stop offset="100%" stopColor="hsl(var(--brand-accent))" />
+        </linearGradient>
+      </defs>
       <path
-        d="M15 9.5C15 8.67157 15.6716 8 16.5 8H19.5C20.3284 8 21 8.67157 21 9.5V15H26.5C27.3284 15 28 15.6716 28 16.5V19.5C28 20.3284 27.3284 21 26.5 21H21V26.5C21 27.3284 20.3284 28 19.5 28H16.5C15.6716 28 15 27.3284 15 26.5V21H9.5C8.67157 21 8 20.3284 8 19.5V16.5C8 15.6716 8.67157 15 9.5 15H15V9.5Z"
-        fill="white"
-        fillOpacity="0.2"
-      />
-      {/* Pulse Line */}
-      <path
-        d="M7.5 18.5H12.2L14.8 12.8L18.4 23.4L21.3 16.4L23.2 18.5H28.5"
-        stroke="white"
-        strokeWidth="2.3"
+        d="M5 29.5H7.5C10 29.5 10.8 14.5 14 14.5C17.2 14.5 18 33 21.2 33C24.2 33 25 20.5 28 20.5C30.8 20.5 31.2 29.5 34.2 29.5"
+        stroke="url(#medimate-pulse-beacon-grad)"
+        strokeWidth="4.6"
         strokeLinecap="round"
-        strokeLinejoin="round"
+      />
+      <circle
+        cx="41.5"
+        cy="29.5"
+        r="2.8"
+        fill="hsl(var(--brand-accent))"
       />
     </svg>
   );

@@ -13,7 +13,7 @@ export default function Footer() {
           <div className="space-y-4 md:col-span-5">
             <Link href="/" className="inline-flex items-center gap-2.5">
               <MedimateBrandMark size={30} />
-              <span className="font-heading text-lg font-bold">Medimate</span>
+              <span className="font-brand text-lg font-bold tracking-tight">Medimate</span>
             </Link>
             <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
               A calm, patient-centered medical companion helping you understand

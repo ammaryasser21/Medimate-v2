@@ -4,6 +4,7 @@
 
 @layer base {
   :root {
+    --font-brand: 'Comfortaa', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
 
@@ -21,6 +22,7 @@
     --primary: 175 77% 26%;
     --primary-foreground: 165 40% 98%;
     --primary-soft: 168 58% 93%;
+    --brand-accent: 173 80% 40%;
 
     /* Secondary: Soft Botanical Sage Mist */
     --secondary: 164 28% 93%;
@@ -67,6 +69,7 @@
     --primary: 173 66% 44%;
     --primary-foreground: 192 42% 8%;
     --primary-soft: 177 48% 16%;
+    --brand-accent: 171 77% 64%;
 
     --secondary: 190 24% 16%;
     --secondary-foreground: 168 42% 86%;

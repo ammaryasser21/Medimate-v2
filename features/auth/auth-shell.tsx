@@ -27,7 +27,7 @@ export function AuthShell({
             <div className="space-y-2">
               <Link href="/" className="inline-flex items-center gap-2">
                 <MedimateBrandMark size={32} />
-                <span className="font-heading text-lg font-bold">Medimate</span>
+                <span className="font-brand text-lg font-bold tracking-tight">Medimate</span>
               </Link>
               <h1 className="pt-2 font-heading text-2xl font-bold tracking-tight sm:text-3xl">
                 {title}

@@ -34,7 +34,7 @@ export default function Navbar() {
           >
             <MedimateBrandMark size={34} />
             <div className="flex flex-col leading-none">
-              <span className="font-heading text-lg font-bold tracking-tight text-foreground">
+              <span className="font-brand text-lg font-bold tracking-tight text-foreground">
                 Medimate
               </span>
               <span className="hidden text-[10px] font-medium tracking-wide text-muted-foreground sm:block">
@@ -90,7 +90,7 @@ export default function Navbar() {
               <div className="flex h-full flex-col">
                 <div className="flex items-center gap-2.5 border-b px-5 py-4">
                   <MedimateBrandMark size={30} />
-                  <span className="font-heading text-lg font-bold">Medimate</span>
+                  <span className="font-brand text-lg font-bold tracking-tight">Medimate</span>
                 </div>
 
                 <div className="flex-1 overflow-y-auto p-4">

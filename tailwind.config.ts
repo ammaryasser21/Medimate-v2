@@ -30,6 +30,7 @@ const config: Config = {
         '85': '0.85',
       },
       fontFamily: {
+        brand: ['var(--font-brand)', 'var(--font-heading)', 'system-ui', 'sans-serif'],
         sans: ['var(--font-sans)', 'system-ui', '-apple-system', 'sans-serif'],
         heading: ['var(--font-heading)', 'var(--font-sans)', 'system-ui', 'sans-serif'],
       },
