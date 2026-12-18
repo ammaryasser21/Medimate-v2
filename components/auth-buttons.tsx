@@ -20,12 +20,13 @@ export function AuthButtons({ onNavigate, fullWidth = false }: AuthButtonsProps)
     setMounted(true);
   }, []);
 
+  // Reserve space silently until client auth state resolves (no shimmer pills on first paint)
   if (!mounted) {
     return (
-      <div className="flex items-center gap-2">
-        <div className="h-9 w-16 animate-pulse rounded-full bg-muted" />
-        <div className="h-9 w-20 animate-pulse rounded-full bg-muted" />
-      </div>
+      <div
+        className={cn(fullWidth ? 'h-10 w-full' : 'h-9 w-[164px]')}
+        aria-hidden="true"
+      />
     );
   }
 
@@ -36,26 +37,30 @@ export function AuthButtons({ onNavigate, fullWidth = false }: AuthButtonsProps)
   return (
     <div
       className={cn(
-        'flex items-center gap-2',
-        fullWidth && 'w-full flex-col sm:flex-row'
+        'flex items-center gap-4',
+        fullWidth && 'w-full flex-col gap-2.5'
       )}
     >
+      <Link
+        href="/login"
+        onClick={onNavigate}
+        className={cn(
+          'text-[14px] font-medium text-foreground underline-offset-4 hover:underline',
+          fullWidth && 'py-1.5 text-center'
+        )}
+      >
+        Sign in
+      </Link>
       <Button
         asChild
-        variant="ghost"
         size="sm"
-        className={cn('rounded-full px-4 font-medium', fullWidth && 'w-full')}
+        className={cn(
+          'h-9 rounded-full px-4 text-[14px] font-semibold',
+          fullWidth && 'h-10 w-full'
+        )}
         onClick={onNavigate}
       >
-        <Link href="/login">Sign In</Link>
-      </Button>
-      <Button
-        asChild
-        size="sm"
-        className={cn('rounded-full px-4 font-medium shadow-sm', fullWidth && 'w-full')}
-        onClick={onNavigate}
-      >
-        <Link href="/register">Get Started</Link>
+        <Link href="/register">Get started</Link>
       </Button>
     </div>
   );

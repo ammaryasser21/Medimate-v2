@@ -1,10 +1,17 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { AuthService, type LoginPayload, type RegisterPayload } from '@/lib/api/services/auth.service';
+import {
+  AuthService,
+  type LoginPayload,
+  type RegisterPayload,
+} from '@/lib/api/services/auth.service';
 import { HistoryService } from '@/lib/api/services/history.service';
 import { registerUnauthorizedHandler } from '@/lib/api/http-client';
 import { invalidateApiCache } from '@/lib/api/request-manager';
-import { tokenStorage } from '@/lib/security/token-storage';
+import {
+  purgeLegacyLocalStorageTokens,
+  tokenStorage,
+} from '@/lib/security/token-storage';
 import { normalizeError } from '@/lib/errors/app-error';
 import type { FavoriteMedicine, PatientUser } from '@/lib/types/medical';
 
@@ -18,7 +25,6 @@ interface AuthState {
   isDemoSession: boolean;
   initializeAuth: () => Promise<void>;
   login: (credentials: LoginPayload) => Promise<void>;
-  loginDemo: () => Promise<void>;
   register: (userData: RegisterPayload) => Promise<{ autoLoggedIn: boolean }>;
   logout: () => void;
   fetchUserProfile: (userId: string) => Promise<void>;
@@ -47,6 +53,9 @@ export const useAuthStore = create<AuthState>()(
       clearError: () => set({ error: null }),
 
       initializeAuth: async () => {
+        // Always purge any legacy localStorage tokens on boot
+        purgeLegacyLocalStorageTokens();
+
         const storedToken = tokenStorage.get();
         if (!storedToken) {
           if (get().isAuthenticated) {
@@ -98,7 +107,7 @@ export const useAuthStore = create<AuthState>()(
         set({ isLoading: true, error: null });
         try {
           const { token, user, source } = await AuthService.login(credentials);
-          tokenStorage.set(token, Boolean(credentials.rememberMe));
+          tokenStorage.set(token);
           set({
             user,
             isAuthenticated: true,
@@ -108,7 +117,6 @@ export const useAuthStore = create<AuthState>()(
           });
 
           if (source === 'live' && user.id) {
-            // Parallelize independent post-login profile fetch and medical history warm-up
             await Promise.allSettled([
               get().fetchUserProfile(user.id),
               HistoryService.getAll(),
@@ -127,31 +135,12 @@ export const useAuthStore = create<AuthState>()(
         }
       },
 
-      loginDemo: async () => {
-        set({ isLoading: true, error: null });
-        try {
-          const { token, user } = await AuthService.loginAsDemoPatient();
-          tokenStorage.set(token, true);
-          set({
-            user,
-            isAuthenticated: true,
-            isDemoSession: true,
-            isLoading: false,
-            error: null,
-          });
-        } catch (err) {
-          const appErr = normalizeError(err, 'Failed to launch demo account.');
-          set({ error: appErr.message, isLoading: false });
-          throw appErr;
-        }
-      },
-
       register: async (userData) => {
         set({ isLoading: true, error: null });
         try {
           const result = await AuthService.register(userData);
           if (result.source === 'demo' && result.token && result.user) {
-            tokenStorage.set(result.token, true);
+            tokenStorage.set(result.token);
             set({
               user: result.user,
               isAuthenticated: true,
@@ -242,7 +231,6 @@ export const useAuthStore = create<AuthState>()(
     }),
     {
       name: 'medimate-user-profile',
-      // Only persist non-sensitive display profile & demo flag; never persist raw tokens or transient error/loading states
       partialize: (state) => ({
         user: state.user,
         isAuthenticated: state.isAuthenticated,

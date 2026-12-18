@@ -1,6 +1,13 @@
 import axios, { type AxiosInstance } from 'axios';
-import { APP_CONFIG } from '@/lib/config/env';
+import {
+  APP_CONFIG,
+  resolveServiceBaseUrl,
+  type ServiceName,
+} from '@/lib/config/env';
+import { AppError } from '@/lib/errors/app-error';
 import { tokenStorage } from '@/lib/security/token-storage';
+
+const USER_PROFILE_STORAGE_KEY = 'medimate-user-profile';
 
 type UnauthorizedHandler = () => void;
 let onUnauthorizedCallback: UnauthorizedHandler | null = null;
@@ -9,13 +16,51 @@ export function registerUnauthorizedHandler(handler: UnauthorizedHandler): void 
   onUnauthorizedCallback = handler;
 }
 
+function handleUnauthorizedResponse(): void {
+  tokenStorage.clear();
+  onUnauthorizedCallback?.();
+
+  if (typeof window !== 'undefined') {
+    try {
+      window.localStorage.removeItem(USER_PROFILE_STORAGE_KEY);
+    } catch {
+      // Ignore storage restrictions
+    }
+    const { pathname } = window.location;
+    if (pathname !== '/login' && pathname !== '/register') {
+      window.location.assign('/login');
+    }
+  }
+}
+
+function assertHttpsInProduction(resolvedUrl: string): void {
+  if (!APP_CONFIG.isProduction) return;
+
+  let parsed: URL;
+  try {
+    parsed = new URL(resolvedUrl);
+  } catch {
+    throw new AppError('Invalid API request URL.', 'SERVER_ERROR', {
+      recoverable: false,
+    });
+  }
+
+  if (parsed.protocol !== 'https:') {
+    throw new AppError(
+      'Blocked an insecure non-HTTPS API request in production.',
+      'SERVER_ERROR',
+      { recoverable: false }
+    );
+  }
+}
+
 export function createHttpClient(
-  baseURL: string,
-  timeout: number = APP_CONFIG.requestTimeoutMs
+  service: ServiceName,
+  options?: { timeout?: number; withCredentials?: boolean }
 ): AxiosInstance {
   const client = axios.create({
-    baseURL,
-    timeout,
+    timeout: options?.timeout ?? APP_CONFIG.requestTimeoutMs,
+    withCredentials: options?.withCredentials ?? false,
     headers: {
       'Content-Type': 'application/json',
       Accept: 'application/json',
@@ -24,11 +69,21 @@ export function createHttpClient(
 
   client.interceptors.request.use(
     (config) => {
+      // Resolve base URL lazily at request time so missing env vars never break marketing routes
+      const baseURL = resolveServiceBaseUrl(service);
+      const rawPath = config.url ?? '';
+      const fullUrl = /^https?:\/\//i.test(rawPath)
+        ? rawPath
+        : `${baseURL}${rawPath.startsWith('/') ? rawPath : `/${rawPath}`}`;
+
+      assertHttpsInProduction(fullUrl);
+      config.baseURL = baseURL;
+
       const token = tokenStorage.get();
-      // Never transmit client-only demo tokens to a real backend
       if (token && !token.startsWith('demo.') && !tokenStorage.isExpired(token)) {
         config.headers.Authorization = `Bearer ${token}`;
       }
+
       return config;
     },
     (error) => Promise.reject(error)
@@ -38,8 +93,7 @@ export function createHttpClient(
     (response) => response,
     (error) => {
       if (error?.response?.status === 401) {
-        tokenStorage.clear();
-        onUnauthorizedCallback?.();
+        handleUnauthorizedResponse();
       }
       return Promise.reject(error);
     }
@@ -48,15 +102,15 @@ export function createHttpClient(
   return client;
 }
 
-export const aiHttpClient = createHttpClient(
-  APP_CONFIG.aiApiUrl,
-  APP_CONFIG.aiRequestTimeoutMs
-);
-export const authHttpClient = createHttpClient(
-  APP_CONFIG.authApiUrl,
-  APP_CONFIG.requestTimeoutMs
-);
-export const medicineHttpClient = createHttpClient(
-  APP_CONFIG.medicineApiUrl,
-  APP_CONFIG.requestTimeoutMs
-);
+export const aiHttpClient = createHttpClient('ai', {
+  timeout: APP_CONFIG.aiRequestTimeoutMs,
+});
+
+export const authHttpClient = createHttpClient('auth', {
+  timeout: APP_CONFIG.requestTimeoutMs,
+  withCredentials: true,
+});
+
+export const medicineHttpClient = createHttpClient('medicine', {
+  timeout: APP_CONFIG.requestTimeoutMs,
+});

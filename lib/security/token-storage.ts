@@ -11,44 +11,60 @@ export interface DecodedAuthToken {
   exp: number;
 }
 
+let memoryToken: string | null = null;
+
 function isBrowser(): boolean {
   return typeof window !== 'undefined';
 }
 
 /**
- * Centralized, SSR-safe token storage.
- * Uses sessionStorage by default to limit token persistence exposure,
- * or localStorage only when the patient explicitly opts into "Remember me".
+ * Purges any legacy auth token previously persisted to localStorage.
+ * Must run on app boot so localStorage never retains credentials.
+ */
+export function purgeLegacyLocalStorageTokens(): void {
+  if (!isBrowser()) return;
+  try {
+    window.localStorage.removeItem(LEGACY_TOKEN_KEY);
+    window.localStorage.removeItem(TOKEN_KEY);
+  } catch {
+    // Ignore restricted storage access
+  }
+}
+
+/**
+ * Tab-scoped session token storage (in-memory + sessionStorage only).
+ * Never reads from or writes to localStorage.
  */
 export const tokenStorage = {
   get(): string | null {
+    if (memoryToken) return memoryToken;
     if (!isBrowser()) return null;
     try {
-      return (
-        window.sessionStorage.getItem(TOKEN_KEY) ||
-        window.localStorage.getItem(TOKEN_KEY) ||
-        window.localStorage.getItem(LEGACY_TOKEN_KEY)
-      );
+      const stored = window.sessionStorage.getItem(TOKEN_KEY);
+      if (stored) {
+        memoryToken = stored;
+      }
+      return stored;
     } catch {
       return null;
     }
   },
 
-  set(token: string, rememberMe = false): void {
+  set(token: string): void {
+    memoryToken = token;
     if (!isBrowser()) return;
     try {
-      this.clear();
-      if (rememberMe) {
-        window.localStorage.setItem(TOKEN_KEY, token);
-      } else {
-        window.sessionStorage.setItem(TOKEN_KEY, token);
-      }
+      window.sessionStorage.setItem(TOKEN_KEY, token);
+      // Ensure localStorage never holds a stale token
+      window.localStorage.removeItem(TOKEN_KEY);
+      window.localStorage.removeItem(LEGACY_TOKEN_KEY);
     } catch {
-      // Storage quota or private-mode restriction
+      // Fall back to in-memory token if sessionStorage is unavailable
     }
   },
 
   clear(): void {
+    memoryToken = null;
     if (!isBrowser()) return;
     try {
       window.sessionStorage.removeItem(TOKEN_KEY);
@@ -64,8 +80,7 @@ export const tokenStorage = {
       if (token.startsWith('demo.')) {
         const [, payload] = token.split('.');
         if (!payload) return null;
-        const parsed = JSON.parse(atob(payload)) as DecodedAuthToken;
-        return parsed;
+        return JSON.parse(atob(payload)) as DecodedAuthToken;
       }
       return jwtDecode<DecodedAuthToken>(token);
     } catch {

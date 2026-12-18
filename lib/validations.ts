@@ -12,7 +12,6 @@ export const loginSchema = z.object({
       PASSWORD_REGEX,
       'Must include uppercase, lowercase, number, and special character'
     ),
-  rememberMe: z.boolean().optional(),
 });
 
 export const registerSchema = z

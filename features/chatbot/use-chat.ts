@@ -11,9 +11,9 @@ const WELCOME_MESSAGE: ChatMessage = {
   id: 'welcome',
   type: 'bot',
   content:
-    "Hello — I'm Medimate AI, your calm medical information companion. Ask me about symptoms, medications, lab results, or healthy daily habits.",
+    'Hello. Ask a question about a symptom, a medication dose, or a lab result.',
   displayedContent:
-    "Hello — I'm Medimate AI, your calm medical information companion. Ask me about symptoms, medications, lab results, or healthy daily habits.",
+    'Hello. Ask a question about a symptom, a medication dose, or a lab result.',
   timestamp: new Date(),
   category: 'general',
   isMedicalResponse: false,
@@ -159,7 +159,7 @@ export function useChat() {
       AlertService.success(
         feedback === 'like'
           ? 'Thanks for letting us know this was helpful.'
-          : 'Thanks for your feedback — we will keep improving.'
+          : 'Thanks for your feedback. We will keep improving.'
       );
     },
     []

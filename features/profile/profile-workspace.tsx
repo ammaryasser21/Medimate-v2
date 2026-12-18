@@ -71,11 +71,10 @@ export function ProfileWorkspace() {
 
   if (!isAuthenticated || !user) {
     return (
-      <div className="container max-w-4xl py-8 sm:py-12">
+      <div className="mx-auto max-w-[1200px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         <PageHeader
-          eyebrow="Patient Health Record"
           title="My Health Profile"
-          description="Sign in to view your saved prescriptions, blood test timelines, and bookmarked medicines."
+          description="Sign in to view your saved prescriptions, blood test timelines and bookmarked medicines."
           icon={PatientHeartIcon}
         />
 
@@ -125,11 +124,10 @@ export function ProfileWorkspace() {
   };
 
   return (
-    <div className="container max-w-6xl py-4 sm:py-8">
+    <div className="mx-auto max-w-[1200px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       <PageHeader
-        eyebrow="Patient Health Record"
         title="My Health Profile"
-        description="Manage your details, review saved prescriptions and lab reports, and adjust patient comfort settings."
+        description="Manage your details, review saved prescriptions and lab reports, and adjust comfort settings."
         icon={PatientHeartIcon}
       />
 

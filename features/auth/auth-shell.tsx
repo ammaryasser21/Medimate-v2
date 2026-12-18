@@ -38,36 +38,36 @@ export function AuthShell({
           </div>
         </div>
 
-        {/* Calm Clinical Companion Panel */}
-        <div className="clinical-gradient relative hidden flex-col justify-between p-10 text-white lg:col-span-5 lg:flex">
-          <div className="inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium">
+        {/* Companion Panel */}
+        <div className="relative hidden flex-col justify-between bg-primary p-10 text-primary-foreground lg:col-span-5 lg:flex">
+          <div className="inline-flex w-fit items-center gap-2 rounded-full border border-primary-foreground/20 bg-primary-foreground/10 px-3 py-1 text-[13px] font-medium">
             <ShieldCheck className="h-3.5 w-3.5" />
             <span>Protected Patient Space</span>
           </div>
 
           <div className="space-y-4">
-            <h2 className="font-heading text-2xl font-bold leading-snug">
+            <h2 className="font-heading text-2xl font-semibold leading-snug">
               {panelTitle}
             </h2>
-            <p className="text-sm leading-relaxed text-white/85">
+            <p className="text-[15px] leading-relaxed text-primary-foreground/85">
               {panelSubtitle}
             </p>
-            <ul className="space-y-2.5 pt-2 text-sm text-white/90">
+            <ul className="space-y-2.5 pt-2 text-[14px] text-primary-foreground/90">
               {[
-                'Save scanned prescriptions & lab reports',
+                'Save scanned prescriptions and lab reports',
                 'Export organized PDF health summaries',
                 'Bookmark frequently used medications',
               ].map((benefit) => (
                 <li key={benefit} className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-teal-200" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0" />
                   <span>{benefit}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <p className="text-xs text-white/70">
-            Session tokens are isolated safely and never logged to browser consoles.
+          <p className="text-[13px] text-primary-foreground/75">
+            Session tokens stay scoped to your active browser tab.
           </p>
         </div>
       </div>

@@ -137,40 +137,34 @@
   }
 
   body {
-    @apply bg-background text-foreground font-sans leading-relaxed;
+    @apply bg-background text-foreground font-sans;
+    font-size: 15px;
+    line-height: 1.6;
     overflow-x: clip;
   }
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading tracking-tight;
   }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 2px;
+  }
 }
 
 @layer utilities {
-  .clinical-gradient {
-    background: linear-gradient(
-      135deg,
-      hsl(175 77% 24%) 0%,
-      hsl(177 65% 32%) 55%,
-      hsl(168 52% 38%) 100%
-    );
-  }
-
-  .dark .clinical-gradient {
-    background: linear-gradient(
-      135deg,
-      hsl(178 60% 24%) 0%,
-      hsl(175 58% 30%) 60%,
-      hsl(186 48% 22%) 100%
-    );
-  }
-
   .clinical-surface {
-    @apply bg-card border border-border/80 shadow-soft;
+    @apply bg-card border border-border;
   }
 
   .clinical-surface-hover {
-    @apply bg-card border border-border/80 shadow-soft transition-all duration-200 hover:border-primary/40 hover:shadow-elevated;
+    @apply bg-card border border-border transition-colors duration-200 hover:border-primary/50;
   }
 
   .tabular-clinical {
@@ -238,6 +232,47 @@
 
 .animate-fade-in {
   animation: calm-fade-in 0.25s ease-out both;
+}
+
+@keyframes decode-marker-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes decode-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-decode-marker {
+  animation: decode-marker-in 200ms ease-out both;
+}
+
+.animate-decode-row {
+  animation: decode-row-in 200ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Print Styles */

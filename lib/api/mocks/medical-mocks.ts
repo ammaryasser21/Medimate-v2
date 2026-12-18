@@ -98,7 +98,7 @@ export const SAMPLE_EXTRACTED_PRESCRIPTION: ExtractedMedicine[] = [
     withWater: true,
     instructions: [
       'Take 30–60 minutes before your first meal of the day.',
-      'Swallow whole — do not crush or chew the capsule.',
+      'Swallow whole. Do not crush or chew the capsule.',
     ],
     warnings: ['Separate from iron supplements or antifungals if prescribed.'],
   },
@@ -463,7 +463,7 @@ const KNOWN_INTERACTION_RULES: Array<{
     drugs: ['warfarin', 'ibuprofen'],
     notes: [
       'Major Interaction: NSAIDs like Ibuprofen impair platelet function and irritate the stomach lining, substantially raising bleeding risk alongside Warfarin.',
-      'Clinical Guidance: Acetaminophen is generally preferred for mild pain when on Warfarin — confirm with your doctor.',
+      'Clinical Guidance: Acetaminophen is generally preferred for mild pain when on Warfarin. Confirm with your doctor.',
     ],
   },
   {

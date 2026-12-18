@@ -13,7 +13,7 @@ interface SlowLoadingHintProps {
 
 export function SlowLoadingHint({
   isSlow,
-  message = 'Still working — the medical service is taking a little longer than usual.',
+  message = 'Still working. The medical service is taking a little longer than usual.',
   onCancel,
 }: SlowLoadingHintProps) {
   if (!isSlow) return null;

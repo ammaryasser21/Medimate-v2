@@ -45,6 +45,9 @@ const config: Config = {
           foreground: 'hsl(var(--primary-foreground))',
           soft: 'hsl(var(--primary-soft))',
         },
+        brand: {
+          accent: 'hsl(var(--brand-accent))',
+        },
         secondary: {
           DEFAULT: 'hsl(var(--secondary))',
           foreground: 'hsl(var(--secondary-foreground))',

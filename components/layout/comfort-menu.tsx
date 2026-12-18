@@ -9,11 +9,10 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Switch } from '@/components/ui/switch';
-import { ComfortEyeIcon } from '@/components/icons/medical-icons';
 import { useComfort } from '@/components/providers/comfort-provider';
 import { RotateCcw } from 'lucide-react';
 
-export function ComfortMenu() {
+export function ComfortControlsList() {
   const {
     comfortText,
     highContrast,
@@ -21,9 +20,63 @@ export function ComfortMenu() {
     toggleComfortText,
     toggleHighContrast,
     toggleReduceMotion,
-    resetComfort,
-    activeCount,
   } = useComfort();
+
+  return (
+    <div className="space-y-3">
+      <label className="flex cursor-pointer items-center justify-between gap-3">
+        <div>
+          <div className="text-[14px] font-medium text-foreground">
+            Larger reading text
+          </div>
+          <div className="text-[13px] text-muted-foreground">
+            Scales typography across pages
+          </div>
+        </div>
+        <Switch
+          checked={comfortText}
+          onCheckedChange={toggleComfortText}
+          aria-label="Toggle larger reading text"
+        />
+      </label>
+
+      <label className="flex cursor-pointer items-center justify-between gap-3">
+        <div>
+          <div className="text-[14px] font-medium text-foreground">
+            High contrast
+          </div>
+          <div className="text-[13px] text-muted-foreground">
+            Stronger borders and clinical labels
+          </div>
+        </div>
+        <Switch
+          checked={highContrast}
+          onCheckedChange={toggleHighContrast}
+          aria-label="Toggle high contrast mode"
+        />
+      </label>
+
+      <label className="flex cursor-pointer items-center justify-between gap-3">
+        <div>
+          <div className="text-[14px] font-medium text-foreground">
+            Reduce motion
+          </div>
+          <div className="text-[13px] text-muted-foreground">
+            Disables transitions and animations
+          </div>
+        </div>
+        <Switch
+          checked={reduceMotion}
+          onCheckedChange={toggleReduceMotion}
+          aria-label="Toggle reduced motion"
+        />
+      </label>
+    </div>
+  );
+}
+
+export function ComfortMenu() {
+  const { resetComfort, activeCount } = useComfort();
 
   return (
     <DropdownMenu>
@@ -31,28 +84,30 @@ export function ComfortMenu() {
         <Button
           variant="ghost"
           size="sm"
-          className="relative h-9 gap-1.5 rounded-full px-2.5 text-muted-foreground hover:bg-secondary hover:text-foreground"
+          className="hidden h-9 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-[13px] font-medium text-foreground hover:bg-secondary md:inline-flex"
           aria-label="Patient visual comfort settings"
         >
-          <ComfortEyeIcon size={18} className="text-primary" />
-          <span className="hidden text-xs font-medium xl:inline">Comfort</span>
+          <span className="font-semibold text-primary" aria-hidden="true">
+            Aa
+          </span>
+          <span>Comfort</span>
           {activeCount > 0 && (
-            <span className="flex h-4 min-w-[16px] items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold text-primary-foreground">
+            <span className="flex h-4 min-w-[16px] items-center justify-center rounded-full bg-primary px-1 text-[11px] font-semibold text-primary-foreground">
               {activeCount}
             </span>
           )}
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-72 max-w-[calc(100vw-2rem)] p-3">
+      <DropdownMenuContent align="end" className="w-72 p-3.5">
         <div className="flex items-center justify-between">
-          <DropdownMenuLabel className="p-0 text-sm font-semibold">
-            Patient Comfort Mode
+          <DropdownMenuLabel className="p-0 text-[14px] font-semibold">
+            Reading comfort
           </DropdownMenuLabel>
           {activeCount > 0 && (
             <Button
               variant="ghost"
               size="sm"
-              className="h-7 px-2 text-xs text-muted-foreground"
+              className="h-7 px-2 text-[13px] text-muted-foreground"
               onClick={resetComfort}
             >
               <RotateCcw className="mr-1 h-3 w-3" />
@@ -60,53 +115,11 @@ export function ComfortMenu() {
             </Button>
           )}
         </div>
-        <p className="mt-1 text-xs text-muted-foreground">
-          Adjust readability and motion for calmer viewing.
+        <p className="mt-1 text-[13px] text-muted-foreground">
+          Adjust text size, contrast and motion.
         </p>
         <DropdownMenuSeparator className="my-3" />
-        <div className="space-y-3">
-          <label className="flex cursor-pointer items-center justify-between gap-3">
-            <div>
-              <div className="text-sm font-medium">Larger Reading Text</div>
-              <div className="text-xs text-muted-foreground">
-                Increases text clarity across pages
-              </div>
-            </div>
-            <Switch
-              checked={comfortText}
-              onCheckedChange={toggleComfortText}
-              aria-label="Toggle larger reading text"
-            />
-          </label>
-
-          <label className="flex cursor-pointer items-center justify-between gap-3">
-            <div>
-              <div className="text-sm font-medium">High Contrast</div>
-              <div className="text-xs text-muted-foreground">
-                Sharper borders and clinical labels
-              </div>
-            </div>
-            <Switch
-              checked={highContrast}
-              onCheckedChange={toggleHighContrast}
-              aria-label="Toggle high contrast mode"
-            />
-          </label>
-
-          <label className="flex cursor-pointer items-center justify-between gap-3">
-            <div>
-              <div className="text-sm font-medium">Reduce Motion</div>
-              <div className="text-xs text-muted-foreground">
-                Minimizes transitions and animations
-              </div>
-            </div>
-            <Switch
-              checked={reduceMotion}
-              onCheckedChange={toggleReduceMotion}
-              aria-label="Toggle reduced motion"
-            />
-          </label>
-        </div>
+        <ComfortControlsList />
       </DropdownMenuContent>
     </DropdownMenu>
   );

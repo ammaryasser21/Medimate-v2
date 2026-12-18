@@ -3,39 +3,33 @@
 import Link from 'next/link';
 import { MedimateBrandMark } from '@/components/icons/medical-icons';
 import { CLINICAL_ROUTES } from '@/components/layout/navigation-config';
-import { ShieldCheck } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="no-print border-t border-border/80 bg-card">
-      <div className="container py-10 sm:py-12">
+    <footer className="no-print border-t border-border bg-card">
+      <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
         <div className="grid gap-8 md:grid-cols-12">
-          <div className="space-y-4 md:col-span-5">
+          <div className="space-y-3 md:col-span-5">
             <Link href="/" className="inline-flex items-center gap-2.5">
               <MedimateBrandMark size={30} />
-              <span className="font-brand text-lg font-bold tracking-tight">Medimate</span>
+              <span className="font-brand text-lg font-bold tracking-tight">
+                Medimate
+              </span>
             </Link>
-            <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
-              A calm, patient-centered medical companion helping you understand
-              prescriptions, interpret lab reports, and verify medication safety
-              with clarity.
+            <p className="max-w-sm text-[14px] leading-[1.6] text-muted-foreground">
+              Read back prescriptions, inspect lab ranges and check medication
+              interactions in plain language.
             </p>
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary-soft/60 px-3 py-1 text-xs font-medium text-primary">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              <span>Privacy-First Clinical Design</span>
-            </div>
           </div>
 
           <div className="md:col-span-4">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Clinical Tools
-            </h3>
+            <h3 className="text-[13px] font-semibold text-foreground">Tools</h3>
             <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
               {CLINICAL_ROUTES.map((route) => (
                 <li key={route.href}>
                   <Link
                     href={route.href}
-                    className="text-sm text-foreground/80 transition-colors hover:text-primary"
+                    className="text-[14px] text-muted-foreground transition-colors hover:text-primary"
                   >
                     {route.label}
                   </Link>
@@ -45,14 +39,14 @@ export default function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Account & Care
+            <h3 className="text-[13px] font-semibold text-foreground">
+              Account
             </h3>
-            <ul className="mt-3 space-y-2 text-sm">
+            <ul className="mt-3 space-y-2 text-[14px]">
               <li>
                 <Link
                   href="/profile"
-                  className="text-foreground/80 transition-colors hover:text-primary"
+                  className="text-muted-foreground transition-colors hover:text-primary"
                 >
                   My Health Record
                 </Link>
@@ -60,7 +54,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/profile?tab=favorites"
-                  className="text-foreground/80 transition-colors hover:text-primary"
+                  className="text-muted-foreground transition-colors hover:text-primary"
                 >
                   Saved Medicines
                 </Link>
@@ -68,27 +62,28 @@ export default function Footer() {
               <li>
                 <Link
                   href="/login"
-                  className="text-foreground/80 transition-colors hover:text-primary"
+                  className="text-muted-foreground transition-colors hover:text-primary"
                 >
-                  Patient Sign In
+                  Sign in
                 </Link>
               </li>
               <li>
                 <Link
                   href="/register"
-                  className="text-foreground/80 transition-colors hover:text-primary"
+                  className="text-muted-foreground transition-colors hover:text-primary"
                 >
-                  Create Account
+                  Create account
                 </Link>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-border/70 pt-6 text-xs text-muted-foreground sm:flex-row">
-          <p>© {new Date().getFullYear()} Medimate. Built for clearer patient care.</p>
+        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-border pt-6 text-[13px] text-muted-foreground sm:flex-row">
+          <p>© {new Date().getFullYear()} Medimate.</p>
           <p className="text-center sm:text-right">
-            Informational support only — always consult a licensed clinician for medical decisions.
+            Informational support only. Always consult a licensed clinician for
+            medical decisions.
           </p>
         </div>
       </div>

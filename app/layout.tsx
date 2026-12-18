@@ -6,14 +6,47 @@ import { ComfortProvider } from '@/components/providers/comfort-provider';
 import { AppShell } from '@/components/layout/app-shell';
 import { Toaster } from '@/components/ui/toaster';
 
+const OG_IMAGE = '/og.png';
+const SITE_TITLE = 'Medimate, prescriptions and lab reports in plain language';
+const SITE_DESCRIPTION =
+  'Patient-centered medical assistant for health guidance, prescription scanning, lab report insights, and medication safety.';
+
 export const metadata: Metadata = {
-  title: 'Medimate — Your Personal Clinical Companion',
-  description:
-    'Calm, patient-centered medical assistant for AI health guidance, prescription scanning, lab report insights, and medication safety.',
+  metadataBase: new URL('https://medimate-v2.vercel.app'),
+  title: {
+    default: 'Medimate',
+    template: '%s · Medimate',
+  },
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    type: 'website',
+    siteName: 'Medimate',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: '/',
+    locale: 'en_US',
+    images: [
+      {
+        url: OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: 'Medimate, prescriptions and lab reports, read back in plain language',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE],
+  },
   icons: {
-    icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
-    shortcut: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
-    apple: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
+    icon: '/icon.svg',
+    apple: '/apple-icon.png',
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 

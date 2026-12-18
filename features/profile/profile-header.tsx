@@ -40,7 +40,7 @@ export function ProfileHeader({
 
   return (
     <Card className="clinical-surface overflow-hidden rounded-3xl">
-      <div className="clinical-gradient p-5 text-white sm:p-8">
+      <div className="bg-primary p-5 text-primary-foreground sm:p-8">
         <div className="flex flex-col items-center gap-5 md:flex-row md:items-center">
           <div className="relative shrink-0">
             <Avatar className="h-20 w-20 border-4 border-white/25 shadow-md sm:h-24 sm:w-24">

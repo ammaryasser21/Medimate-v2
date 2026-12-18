@@ -13,6 +13,7 @@ export interface ClinicalRoute {
   href: string;
   label: string;
   shortLabel: string;
+  mobileLabel: string;
   description: string;
   icon: ComponentType<MedicalIconProps>;
 }
@@ -22,45 +23,56 @@ export const CLINICAL_ROUTES: ClinicalRoute[] = [
     href: '/chatbot',
     label: 'Ask Doctor AI',
     shortLabel: 'Doctor AI',
-    description: 'Calm 24/7 AI medical Q&A and symptom guidance',
+    mobileLabel: 'Doctor AI',
+    description: 'Ask a question about a symptom, a dose or a lab number.',
     icon: StethoscopePulseIcon,
   },
   {
     href: '/prescription',
     label: 'Scan Prescription',
     shortLabel: 'Rx Scan',
-    description: 'Extract medication names, dosages, and daily schedules',
+    mobileLabel: 'Rx Scan',
+    description: 'Extract medication names, doses and daily schedules.',
     icon: RxScanIcon,
   },
   {
     href: '/medical-tests',
     label: 'Medical Tests',
     shortLabel: 'Lab Tests',
-    description: 'Visualize lab biomarkers with clear normal ranges',
+    mobileLabel: 'Lab Tests',
+    description: 'View lab biomarkers against their normal reference ranges.',
     icon: LabVialIcon,
   },
   {
     href: '/drug-interactions',
     label: 'Drug Interactions',
     shortLabel: 'Safety Check',
-    description: 'Verify potential interactions between your medications',
+    mobileLabel: 'Safety',
+    description: 'Check potential interactions between your medications.',
     icon: MoleculeShieldIcon,
   },
   {
     href: '/recommendation',
     label: 'Medicine Guide',
     shortLabel: 'Medicines',
-    description: 'Explore uses, drug classes, and side effects',
+    mobileLabel: 'Medicines',
+    description: 'Look up drug classes, common uses and side effects.',
     icon: CapsuleGuideIcon,
   },
   {
     href: '/profile',
     label: 'My Health',
-    shortLabel: 'Profile',
-    description: 'Manage your patient record, favorites, and reports',
+    shortLabel: 'My Health',
+    mobileLabel: 'My Health',
+    description: 'View saved records, bookmarked medicines and preferences.',
     icon: PatientHeartIcon,
   },
 ];
+
+/** Five primary items for the mobile bottom bar so labels never truncate at 390px. */
+export const MOBILE_TAB_ROUTES: ClinicalRoute[] = CLINICAL_ROUTES.filter(
+  (route) => route.href !== '/recommendation'
+);
 
 export const WORKSPACE_PATH_PREFIXES = CLINICAL_ROUTES.map((r) => r.href);
 

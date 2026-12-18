@@ -8,7 +8,6 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import type * as z from 'zod';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Checkbox } from '@/components/ui/checkbox';
 import {
   Form,
   FormControl,
@@ -21,12 +20,13 @@ import { AuthShell } from '@/features/auth/auth-shell';
 import { loginSchema } from '@/lib/validations';
 import { useAuth } from '@/lib/auth';
 import { alerts } from '@/lib/alerts';
-import { Eye, EyeOff, Loader2, Lock, Mail } from 'lucide-react';
+import { AlertCircle, Eye, EyeOff, Loader2, Lock, Mail } from 'lucide-react';
 
 type LoginFormValues = z.infer<typeof loginSchema>;
 
 export function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const router = useRouter();
   const { login, isLoading } = useAuth();
 
@@ -35,16 +35,15 @@ export function LoginForm() {
     defaultValues: {
       email: '',
       password: '',
-      rememberMe: false,
     },
   });
 
   const onSubmit = async (values: LoginFormValues) => {
+    setSubmitError(null);
     try {
       await login({
         email: values.email,
         password: values.password,
-        rememberMe: values.rememberMe,
       });
       alerts.auth.loginSuccess();
       router.push('/profile');
@@ -53,6 +52,7 @@ export function LoginForm() {
         err instanceof Error
           ? err.message
           : 'Invalid credentials. Please check your email and password.';
+      setSubmitError(msg);
       alerts.auth.loginError(msg);
     }
   };
@@ -60,23 +60,29 @@ export function LoginForm() {
   return (
     <AuthShell
       title="Welcome back"
-      subtitle="Sign in to access your personal health record, saved scans, and favorite medicines."
-      panelTitle="Your calm healthcare companion"
-      panelSubtitle="Keep all your prescriptions, blood test summaries, and medication safety notes organized in one peaceful workspace."
+      subtitle="Sign in to access your health record, saved scans and bookmarked medicines."
+      panelTitle="Your healthcare companion"
+      panelSubtitle="Keep prescriptions, blood test summaries and medication safety notes organized in one place."
     >
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <form
+          onSubmit={form.handleSubmit(onSubmit)}
+          className="space-y-4"
+          noValidate
+        >
           <FormField
             control={form.control}
             name="email"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Email Address</FormLabel>
+                <FormLabel htmlFor="login-email">Email address</FormLabel>
                 <FormControl>
                   <div className="relative">
                     <Mail className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                     <Input
+                      id="login-email"
                       type="email"
+                      required
                       autoComplete="email"
                       placeholder="name@example.com"
                       className="h-10 rounded-xl pl-9"
@@ -94,12 +100,14 @@ export function LoginForm() {
             name="password"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Password</FormLabel>
+                <FormLabel htmlFor="login-password">Password</FormLabel>
                 <FormControl>
                   <div className="relative">
                     <Lock className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                     <Input
+                      id="login-password"
                       type={showPassword ? 'text' : 'password'}
+                      required
                       autoComplete="current-password"
                       placeholder="Enter your password"
                       className="h-10 rounded-xl pl-9 pr-10"
@@ -111,7 +119,9 @@ export function LoginForm() {
                       size="icon"
                       className="absolute right-1 top-1 h-8 w-8 rounded-lg text-muted-foreground"
                       onClick={() => setShowPassword((prev) => !prev)}
-                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      aria-label={
+                        showPassword ? 'Hide password' : 'Show password'
+                      }
                     >
                       {showPassword ? (
                         <EyeOff className="h-4 w-4" />
@@ -126,23 +136,15 @@ export function LoginForm() {
             )}
           />
 
-          <FormField
-            control={form.control}
-            name="rememberMe"
-            render={({ field }) => (
-              <FormItem className="flex flex-row items-center space-x-2 space-y-0 pt-1">
-                <FormControl>
-                  <Checkbox
-                    checked={Boolean(field.value)}
-                    onCheckedChange={(checked) => field.onChange(Boolean(checked))}
-                  />
-                </FormControl>
-                <FormLabel className="cursor-pointer text-sm font-normal text-muted-foreground">
-                  Keep me signed in on this device
-                </FormLabel>
-              </FormItem>
-            )}
-          />
+          {submitError && (
+            <div
+              role="alert"
+              className="flex items-start gap-2 rounded-xl border border-clinical-critical/35 bg-clinical-critical-soft px-3.5 py-2.5 text-[13px] font-medium text-clinical-critical"
+            >
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+              <span>{submitError}</span>
+            </div>
+          )}
 
           <Button
             type="submit"
@@ -162,7 +164,7 @@ export function LoginForm() {
         </form>
       </Form>
 
-      <p className="text-center text-sm text-muted-foreground">
+      <p className="text-center text-[14px] text-muted-foreground">
         New to Medimate?{' '}
         <Link
           href="/register"

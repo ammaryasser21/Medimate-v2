@@ -15,14 +15,14 @@ interface ApiModeState {
 
 export const useApiMode = create<ApiModeState>((set, get) => ({
   preference: APP_CONFIG.defaultApiMode,
-  backendReachable: true,
+  backendReachable: APP_CONFIG.defaultApiMode !== 'demo',
   lastFallbackAt: null,
 
   setPreference: (preference) => {
     invalidateApiCache();
     set({
       preference,
-      backendReachable: preference === 'demo' ? false : true,
+      backendReachable: preference !== 'demo',
     });
   },
 
@@ -45,9 +45,13 @@ export const useApiMode = create<ApiModeState>((set, get) => ({
   },
 }));
 
+export function isSampleDataMode(): boolean {
+  return useApiMode.getState().isUsingDemo();
+}
+
 /**
- * Executes a live API call with optional smart fallback to realistic mock data
- * when the local backend is offline and the app is in `auto` or `demo` mode.
+ * Executes a live API call, or returns labelled sample data when running in
+ * demo mode (or auto mode when the backend is unreachable).
  */
 export async function withDemoFallback<T>(
   liveCall: () => Promise<T>,

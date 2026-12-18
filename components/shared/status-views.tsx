@@ -4,31 +4,27 @@ import { Button } from '@/components/ui/button';
 import { AlertCircle, RefreshCw } from 'lucide-react';
 
 interface EmptyStateProps {
-  icon: ReactNode;
+  icon?: ReactNode;
   title: string;
   description: string;
   action?: ReactNode;
 }
 
 export function EmptyState({
-  icon,
   title,
   description,
   action,
 }: EmptyStateProps) {
   return (
-    <Card className="clinical-surface flex flex-col items-center justify-center rounded-2xl border-dashed px-6 py-12 text-center">
-      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary text-primary">
-        {icon}
-      </div>
-      <h3 className="font-heading text-base font-semibold text-foreground sm:text-lg">
+    <div className="flex flex-col items-start justify-center rounded-2xl border border-border bg-card px-6 py-8 text-left">
+      <h3 className="font-heading text-[16px] font-semibold text-foreground">
         {title}
       </h3>
-      <p className="mt-1.5 max-w-sm text-sm text-muted-foreground">
+      <p className="mt-1.5 max-w-md text-[14px] leading-[1.6] text-muted-foreground">
         {description}
       </p>
-      {action && <div className="mt-5">{action}</div>}
-    </Card>
+      {action && <div className="mt-4">{action}</div>}
+    </div>
   );
 }
 
@@ -40,7 +36,7 @@ interface ErrorStateProps {
 }
 
 export function ErrorState({
-  title = 'We ran into a snag',
+  title = 'Request could not be completed',
   message,
   onRetry,
   onClear,
@@ -53,10 +49,10 @@ export function ErrorState({
             <AlertCircle className="h-5 w-5" />
           </div>
           <div>
-            <h3 className="font-heading text-sm font-semibold text-clinical-critical sm:text-base">
+            <h3 className="font-heading text-[15px] font-semibold text-clinical-critical">
               {title}
             </h3>
-            <p className="mt-0.5 text-sm text-foreground/80">{message}</p>
+            <p className="mt-0.5 text-[14px] text-foreground/85">{message}</p>
           </div>
         </div>
         {(onRetry || onClear) && (

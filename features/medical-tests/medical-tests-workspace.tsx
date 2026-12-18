@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -8,10 +8,12 @@ import { PageHeader } from '@/components/shared/page-header';
 import { FileDropzone } from '@/components/shared/file-dropzone';
 import { LabTestCard } from '@/components/shared/lab-test-card';
 import { MedicalDisclaimer } from '@/components/shared/medical-disclaimer';
-import { EmptyState, ErrorState } from '@/components/shared/status-views';
+import { ErrorState } from '@/components/shared/status-views';
 import { LabSummarySkeleton } from '@/components/shared/clinical-skeletons';
 import { SaveButton } from '@/components/save-button';
 import { LabVialIcon } from '@/components/icons/medical-icons';
+import { useApiMode } from '@/lib/api/api-mode';
+import { SAMPLE_LAB_TESTS } from '@/lib/api/mocks/medical-mocks';
 import { MedicalTestsService } from '@/lib/api/services/medical-tests.service';
 import { readImageFileAsDataUrl } from '@/lib/security/sanitize';
 import { summarizeLabResults } from '@/lib/utils/clinical';
@@ -26,23 +28,46 @@ import {
   ArrowDown,
   CheckCircle2,
   Clock,
-  Sparkles,
   TrendingDown,
   TrendingUp,
 } from 'lucide-react';
 
 export function MedicalTestsWorkspace() {
+  const usingDemo = useApiMode(
+    (s) =>
+      s.preference === 'demo' || (s.preference === 'auto' && !s.backendReachable)
+  );
+
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
-  const [results, setResults] = useState<LabTestResult[] | null>(null);
+  const [results, setResults] = useState<LabTestResult[] | null>(() =>
+    usingDemo ? SAMPLE_LAB_TESTS : null
+  );
   const [loading, setLoading] = useState(false);
   const [processingStage, setProcessingStage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState('all');
-  const [expandedTest, setExpandedTest] = useState<string | null>(null);
+  const [expandedTest, setExpandedTest] = useState<string | null>(() =>
+    usingDemo
+      ? SAMPLE_LAB_TESTS.find((t) => t.critical)?.name ||
+        SAMPLE_LAB_TESTS[0]?.name ||
+        null
+      : null
+  );
 
   const abortRef = useRef<AbortController | null>(null);
   const { saveMedicalTest } = useHistory({ autoLoad: false });
+
+  useEffect(() => {
+    if (usingDemo && !results && !loading && !file) {
+      setResults(SAMPLE_LAB_TESTS);
+      setExpandedTest(
+        SAMPLE_LAB_TESTS.find((t) => t.critical)?.name ||
+          SAMPLE_LAB_TESTS[0]?.name ||
+          null
+      );
+    }
+  }, [usingDemo, results, loading, file]);
 
   const { isSlow } = useLoadingTimeout({
     isLoading: loading,
@@ -56,10 +81,7 @@ export function MedicalTestsWorkspace() {
     },
   });
 
-  const summary = useMemo(
-    () => summarizeLabResults(results || []),
-    [results]
-  );
+  const summary = useMemo(() => summarizeLabResults(results || []), [results]);
 
   const categories = useMemo(() => {
     if (!results) return [];
@@ -116,7 +138,9 @@ export function MedicalTestsWorkspace() {
       );
       setResults(tests);
       setActiveTab('all');
-      setExpandedTest(tests.find((t) => t.critical)?.name || tests[0]?.name || null);
+      setExpandedTest(
+        tests.find((t) => t.critical)?.name || tests[0]?.name || null
+      );
       AlertService.success(
         `Analyzed ${tests.length} lab biomarker${tests.length === 1 ? '' : 's'}.`
       );
@@ -134,7 +158,7 @@ export function MedicalTestsWorkspace() {
     abortRef.current?.abort();
     setFile(null);
     setPreview(null);
-    setResults(null);
+    setResults(usingDemo ? SAMPLE_LAB_TESTS : null);
     setExpandedTest(null);
     setError(null);
     setLoading(false);
@@ -143,9 +167,9 @@ export function MedicalTestsWorkspace() {
   };
 
   const handleSaveReport = async () => {
-    if (!results || !file) return false;
+    if (!results) return false;
     return saveMedicalTest({
-      fileName: file.name || `lab_report_${Date.now()}.png`,
+      fileName: file?.name || `lab_report_${Date.now()}.png`,
       results: { tests: results },
     });
   };
@@ -158,11 +182,10 @@ export function MedicalTestsWorkspace() {
   };
 
   return (
-    <div className="container max-w-6xl py-4 sm:py-8">
+    <div className="mx-auto max-w-[1200px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       <PageHeader
-        eyebrow="Visual Biomarker Insights"
         title="Medical Test Analysis"
-        description="Upload a lab report photo to visualize each biomarker against its reference interval and spot values that deserve follow-up."
+        description="Upload a lab report photo to compare each biomarker against its reference range and spot values that need follow-up."
         icon={LabVialIcon}
       />
 
@@ -178,14 +201,13 @@ export function MedicalTestsWorkspace() {
       )}
 
       <div className="grid gap-6 lg:grid-cols-12">
-        {/* Upload Column */}
         <div className="min-w-0 lg:col-span-6">
           <FileDropzone
             preview={preview}
             loading={loading}
             processingStage={processingStage}
             title="Drop your medical test report here"
-            subtitle="We highlight normal, high, low, and critical values clearly."
+            subtitle="Normal, high, low and critical values are grouped automatically."
             analyzeLabel="Analyze Lab Report"
             onSelectFile={handleSelectFile}
             onAnalyze={handleAnalyze}
@@ -199,10 +221,9 @@ export function MedicalTestsWorkspace() {
           />
         </div>
 
-        {/* Summary Column */}
         <div className="min-w-0 lg:col-span-6">
-          <Card className="clinical-surface flex min-h-[260px] flex-col rounded-2xl p-4 sm:p-6 lg:min-h-[390px]">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-border/70 pb-4">
+          <Card className="clinical-surface flex min-h-[360px] flex-col rounded-2xl p-5 sm:p-6">
+            <div className="mb-4 flex items-center justify-between gap-2 border-b border-border pb-4">
               <div className="flex items-center gap-2">
                 <Activity className="h-5 w-5 text-primary" />
                 <h2 className="font-heading text-lg font-semibold">
@@ -220,56 +241,53 @@ export function MedicalTestsWorkspace() {
               />
             ) : results ? (
               <div className="flex flex-1 flex-col space-y-5">
-                {/* Counts */}
-                <div className="grid grid-cols-3 gap-2 sm:gap-3">
-                  <div className="rounded-2xl border border-clinical-safe/25 bg-clinical-safe-soft p-2.5 text-center sm:p-3.5">
-                    <div className="tabular-clinical font-heading text-xl font-bold text-clinical-safe sm:text-2xl">
+                <div className="grid grid-cols-3 gap-3">
+                  <div className="rounded-2xl border border-clinical-safe/25 bg-clinical-safe-soft p-3.5 text-center">
+                    <div className="tabular-clinical font-heading text-2xl font-bold text-clinical-safe">
                       {summary.normal}
                     </div>
-                    <div className="mt-0.5 text-[11px] font-medium text-clinical-safe sm:text-xs">
+                    <div className="mt-0.5 text-[13px] font-medium text-clinical-safe">
                       Normal
                     </div>
                   </div>
-                  <div className="rounded-2xl border border-clinical-critical/25 bg-clinical-critical-soft p-2.5 text-center sm:p-3.5">
-                    <div className="tabular-clinical font-heading text-xl font-bold text-clinical-critical sm:text-2xl">
+                  <div className="rounded-2xl border border-clinical-critical/25 bg-clinical-critical-soft p-3.5 text-center">
+                    <div className="tabular-clinical font-heading text-2xl font-bold text-clinical-critical">
                       {summary.high}
                     </div>
-                    <div className="mt-0.5 flex items-center justify-center gap-1 text-[11px] font-medium text-clinical-critical sm:text-xs">
-                      <TrendingUp className="h-3 w-3 shrink-0" />
+                    <div className="mt-0.5 flex items-center justify-center gap-1 text-[13px] font-medium text-clinical-critical">
+                      <TrendingUp className="h-3.5 w-3.5" />
                       High
                     </div>
                   </div>
-                  <div className="rounded-2xl border border-clinical-info/25 bg-clinical-info-soft p-2.5 text-center sm:p-3.5">
-                    <div className="tabular-clinical font-heading text-xl font-bold text-clinical-info sm:text-2xl">
+                  <div className="rounded-2xl border border-clinical-info/25 bg-clinical-info-soft p-3.5 text-center">
+                    <div className="tabular-clinical font-heading text-2xl font-bold text-clinical-info">
                       {summary.low}
                     </div>
-                    <div className="mt-0.5 flex items-center justify-center gap-1 text-[11px] font-medium text-clinical-info sm:text-xs">
-                      <TrendingDown className="h-3 w-3 shrink-0" />
+                    <div className="mt-0.5 flex items-center justify-center gap-1 text-[13px] font-medium text-clinical-info">
+                      <TrendingDown className="h-3.5 w-3.5" />
                       Low
                     </div>
                   </div>
                 </div>
 
-                {/* Critical Alert */}
                 {summary.critical > 0 && (
                   <div className="flex items-start gap-3 rounded-2xl border border-clinical-critical/35 bg-clinical-critical-soft p-4">
                     <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-clinical-critical" />
                     <div>
-                      <div className="text-sm font-semibold text-clinical-critical">
+                      <div className="text-[14px] font-semibold text-clinical-critical">
                         {summary.critical} Critical{' '}
                         {summary.critical === 1 ? 'Value' : 'Values'} Flagged
                       </div>
-                      <p className="mt-0.5 text-xs text-foreground/85">
-                        Review the highlighted biomarker below and share this report
-                        with your doctor promptly.
+                      <p className="mt-0.5 text-[13px] text-foreground/85">
+                        Review the highlighted biomarker below and share this
+                        report with your doctor promptly.
                       </p>
                     </div>
                   </div>
                 )}
 
-                {/* Health Balance Bar */}
-                <div className="rounded-2xl border border-border/70 bg-background/70 p-4">
-                  <div className="mb-2 flex items-center justify-between text-sm">
+                <div className="rounded-2xl border border-border bg-background/70 p-4">
+                  <div className="mb-2 flex items-center justify-between text-[14px]">
                     <span className="font-medium text-foreground">
                       Biomarkers Within Normal Range
                     </span>
@@ -283,11 +301,11 @@ export function MedicalTestsWorkspace() {
                       style={{ width: `${summary.score}%` }}
                     />
                   </div>
-                  <div className="mt-2.5 flex items-center gap-1.5 text-xs text-muted-foreground">
+                  <div className="mt-2.5 flex items-center gap-1.5 text-[13px] text-muted-foreground">
                     <Clock className="h-3.5 w-3.5" />
                     <span>
-                      Updated: {results[0]?.lastUpdated || 'Today'} • {results.length}{' '}
-                      tests analyzed
+                      Updated: {results[0]?.lastUpdated || 'Today'} ·{' '}
+                      {results.length} tests analyzed
                     </span>
                   </div>
                 </div>
@@ -307,37 +325,33 @@ export function MedicalTestsWorkspace() {
                 </Button>
               </div>
             ) : (
-              <div className="flex flex-1 items-center justify-center">
-                <EmptyState
-                  icon={<LabVialIcon size={24} />}
-                  title="No lab report analyzed yet"
-                  description="Upload a clear photo of your medical test report on the left to inspect biomarker ranges."
-                />
-              </div>
+              <p className="py-10 text-[15px] text-muted-foreground">
+                Upload a lab report photo on the left to inspect biomarkers
+                against reference ranges.
+              </p>
             )}
           </Card>
         </div>
       </div>
 
-      {/* Detailed Biomarkers Grid */}
       {results && (
         <section id="detailed-lab-results" className="mt-8 space-y-5">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-            <h2 className="font-heading text-xl font-bold sm:text-2xl">
+            <h2 className="font-heading text-xl font-semibold sm:text-2xl">
               Detailed Biomarker Breakdown
             </h2>
 
-            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full sm:w-auto">
-              <TabsList className="flex h-auto w-full flex-nowrap justify-start gap-1 overflow-x-auto rounded-xl bg-secondary/70 p-1 scrollbar-none sm:w-auto sm:flex-wrap">
-                <TabsTrigger value="all" className="rounded-lg text-xs">
+            <Tabs value={activeTab} onValueChange={setActiveTab}>
+              <TabsList className="flex h-auto flex-wrap justify-start gap-1 rounded-xl bg-secondary/70 p-1">
+                <TabsTrigger value="all" className="rounded-lg text-[13px]">
                   All ({results.length})
                 </TabsTrigger>
                 {summary.critical > 0 && (
                   <TabsTrigger
                     value="critical"
-                    className="gap-1 rounded-lg text-xs text-clinical-critical"
+                    className="gap-1 rounded-lg text-[13px] text-clinical-critical"
                   >
-                    <AlertTriangle className="h-3 w-3" />
+                    <AlertTriangle className="h-3.5 w-3.5" />
                     Critical ({summary.critical})
                   </TabsTrigger>
                 )}
@@ -345,7 +359,7 @@ export function MedicalTestsWorkspace() {
                   <TabsTrigger
                     key={cat}
                     value={cat.toLowerCase()}
-                    className="rounded-lg text-xs"
+                    className="rounded-lg text-[13px]"
                   >
                     {cat}
                   </TabsTrigger>
