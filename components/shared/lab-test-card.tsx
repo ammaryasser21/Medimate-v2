@@ -128,9 +128,9 @@ export function LabTestCard({
               )}
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="tabular-clinical text-2xl font-bold text-foreground">
+              <span className="tabular-clinical text-xl font-bold text-foreground sm:text-2xl">
                 {test.value}
-                <span className="ml-1 text-sm font-normal text-muted-foreground">
+                <span className="ml-1 text-xs font-normal text-muted-foreground sm:text-sm">
                   {test.unit}
                 </span>
               </span>
@@ -187,13 +187,13 @@ export function LabTestCard({
         </div>
 
         {/* Visual Range Gauge */}
-        <div className="mt-5">
-          <div className="mb-1.5 flex items-center justify-between text-[11px] font-medium text-muted-foreground">
-            <span>Low</span>
-            <span className="tabular-clinical">
-              Reference: {test.normalRange.min} – {test.normalRange.max} {test.unit}
+        <div className="mt-4 sm:mt-5">
+          <div className="mb-1.5 flex items-center justify-between gap-2 text-[11px] font-medium text-muted-foreground">
+            <span className="shrink-0">Low</span>
+            <span className="tabular-clinical truncate text-center">
+              Ref: {test.normalRange.min} – {test.normalRange.max} {test.unit}
             </span>
-            <span>High</span>
+            <span className="shrink-0">High</span>
           </div>
           <div className="relative h-3 w-full overflow-hidden rounded-full bg-secondary">
             {/* Optimal Range Band */}

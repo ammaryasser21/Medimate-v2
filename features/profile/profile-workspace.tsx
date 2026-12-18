@@ -125,7 +125,7 @@ export function ProfileWorkspace() {
   };
 
   return (
-    <div className="container max-w-6xl py-6 sm:py-8">
+    <div className="container max-w-6xl py-4 sm:py-8">
       <PageHeader
         eyebrow="Patient Health Record"
         title="My Health Profile"
@@ -153,34 +153,34 @@ export function ProfileWorkspace() {
             onValueChange={setActiveTab}
             className="space-y-6"
           >
-            <TabsList className="flex h-auto w-full flex-wrap justify-start gap-1 rounded-2xl bg-secondary/70 p-1.5">
+            <TabsList className="grid h-auto w-full grid-cols-2 gap-1 rounded-2xl bg-secondary/70 p-1.5 sm:flex sm:flex-wrap sm:justify-start">
               <TabsTrigger
                 value="personal"
-                className="gap-1.5 rounded-xl px-4 py-2 text-xs sm:text-sm"
+                className="gap-1.5 rounded-xl px-2.5 py-2 text-xs sm:px-4 sm:text-sm"
               >
-                <User className="h-4 w-4" />
-                Personal Info
+                <User className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                <span className="truncate">Personal Info</span>
               </TabsTrigger>
               <TabsTrigger
                 value="history"
-                className="gap-1.5 rounded-xl px-4 py-2 text-xs sm:text-sm"
+                className="gap-1.5 rounded-xl px-2.5 py-2 text-xs sm:px-4 sm:text-sm"
               >
-                <History className="h-4 w-4" />
-                Medical History
+                <History className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                <span className="truncate">Medical History</span>
               </TabsTrigger>
               <TabsTrigger
                 value="favorites"
-                className="gap-1.5 rounded-xl px-4 py-2 text-xs sm:text-sm"
+                className="gap-1.5 rounded-xl px-2.5 py-2 text-xs sm:px-4 sm:text-sm"
               >
-                <Heart className="h-4 w-4" />
-                Saved Medicines
+                <Heart className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                <span className="truncate">Saved Medicines</span>
               </TabsTrigger>
               <TabsTrigger
                 value="settings"
-                className="gap-1.5 rounded-xl px-4 py-2 text-xs sm:text-sm"
+                className="gap-1.5 rounded-xl px-2.5 py-2 text-xs sm:px-4 sm:text-sm"
               >
-                <Settings className="h-4 w-4" />
-                Preferences
+                <Settings className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                <span className="truncate">Preferences</span>
               </TabsTrigger>
             </TabsList>
 

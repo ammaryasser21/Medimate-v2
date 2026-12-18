@@ -43,7 +43,7 @@ export function ComfortMenu() {
           )}
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-72 p-3">
+      <DropdownMenuContent align="end" className="w-72 max-w-[calc(100vw-2rem)] p-3">
         <div className="flex items-center justify-between">
           <DropdownMenuLabel className="p-0 text-sm font-semibold">
             Patient Comfort Mode

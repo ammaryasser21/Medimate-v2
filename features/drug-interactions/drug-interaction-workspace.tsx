@@ -202,7 +202,7 @@ export function DrugInteractionWorkspace() {
   };
 
   return (
-    <div className="container max-w-6xl py-6 sm:py-8">
+    <div className="container max-w-6xl py-4 sm:py-8">
       <PageHeader
         eyebrow="Medication Safety Guard"
         title="Drug Interaction Checker"
@@ -225,7 +225,7 @@ export function DrugInteractionWorkspace() {
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Form Column */}
-        <div className="space-y-5 lg:col-span-5">
+        <div className="min-w-0 space-y-5 lg:col-span-5">
           <Card className="clinical-surface rounded-2xl">
             <CardHeader>
               <CardTitle className="font-heading text-lg">
@@ -391,18 +391,18 @@ export function DrugInteractionWorkspace() {
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div className="grid grid-cols-2 gap-3">
-                    <div className="rounded-2xl border border-primary/20 bg-primary-soft/60 p-4 text-center">
-                      <div className="tabular-clinical font-heading text-3xl font-bold text-primary">
+                  <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                    <div className="rounded-2xl border border-primary/20 bg-primary-soft/60 p-3 text-center sm:p-4">
+                      <div className="tabular-clinical font-heading text-2xl font-bold text-primary sm:text-3xl">
                         {totalDrugsChecked}
                       </div>
-                      <div className="mt-0.5 text-xs font-medium text-primary">
+                      <div className="mt-0.5 text-[11px] font-medium text-primary sm:text-xs">
                         Medications Screened
                       </div>
                     </div>
                     <div
                       className={cn(
-                        'rounded-2xl border p-4 text-center',
+                        'rounded-2xl border p-3 text-center sm:p-4',
                         drugsWithInteractions > 0
                           ? 'border-clinical-critical/30 bg-clinical-critical-soft'
                           : 'border-clinical-safe/30 bg-clinical-safe-soft'
@@ -410,7 +410,7 @@ export function DrugInteractionWorkspace() {
                     >
                       <div
                         className={cn(
-                          'tabular-clinical font-heading text-3xl font-bold',
+                          'tabular-clinical font-heading text-2xl font-bold sm:text-3xl',
                           drugsWithInteractions > 0
                             ? 'text-clinical-critical'
                             : 'text-clinical-safe'
@@ -420,7 +420,7 @@ export function DrugInteractionWorkspace() {
                       </div>
                       <div
                         className={cn(
-                          'mt-0.5 text-xs font-medium',
+                          'mt-0.5 text-[11px] font-medium sm:text-xs',
                           drugsWithInteractions > 0
                             ? 'text-clinical-critical'
                             : 'text-clinical-safe'
@@ -433,7 +433,7 @@ export function DrugInteractionWorkspace() {
 
                   <Separator />
 
-                  <div className="flex items-center gap-2 text-sm">
+                  <div className="flex flex-wrap items-center gap-2 text-sm">
                     <span className="text-muted-foreground">Primary Medication:</span>
                     <Badge variant="secondary" className="rounded-full px-3">
                       {result.primary_drug}

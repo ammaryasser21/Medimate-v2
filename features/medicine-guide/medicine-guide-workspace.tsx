@@ -208,7 +208,7 @@ export function MedicineGuideWorkspace() {
   })();
 
   return (
-    <div className="container max-w-6xl py-6 sm:py-8">
+    <div className="container max-w-6xl py-4 sm:py-8">
       <PageHeader
         eyebrow="Patient Medication Reference"
         title="Medicine Guide"
@@ -248,7 +248,7 @@ export function MedicineGuideWorkspace() {
           <Button
             type="button"
             variant={showFilters || activeFilterCount > 0 ? 'default' : 'outline'}
-            className="h-10 gap-2 rounded-full px-5"
+            className="h-10 w-full gap-2 rounded-full px-5 sm:w-auto"
             onClick={() => setShowFilters((v) => !v)}
           >
             <Filter className="h-4 w-4" />
@@ -426,7 +426,7 @@ export function MedicineGuideWorkspace() {
 
       {!error && !loading && medicines.length > 0 && (
         <>
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-3">
             {medicines.map((medicine) => {
               const expanded = expandedId === medicine.id;
               const fav = isFavorite(medicine.id);
@@ -439,7 +439,7 @@ export function MedicineGuideWorkspace() {
                   key={medicine.id}
                   className={cn(
                     'clinical-surface-hover flex flex-col overflow-hidden rounded-2xl',
-                    expanded && 'md:col-span-2 lg:col-span-3'
+                    expanded && 'md:col-span-2 xl:col-span-3'
                   )}
                 >
                   <div className="border-b border-border/70 bg-primary-soft/55 px-5 py-4">
@@ -582,7 +582,7 @@ export function MedicineGuideWorkspace() {
           {/* Pagination */}
           {totalPages > 1 && (
             <div className="mt-8 flex flex-col items-center gap-3">
-              <div className="flex items-center gap-1.5">
+              <div className="flex flex-wrap items-center justify-center gap-1.5">
                 <Button
                   type="button"
                   variant="outline"

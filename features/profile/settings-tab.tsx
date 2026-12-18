@@ -32,7 +32,7 @@ export function SettingsTab({ onLogout }: SettingsTabProps) {
             Choose warm daylight ivory or low-glare slate night mode.
           </p>
         </div>
-        <div className="grid max-w-md grid-cols-3 gap-2.5">
+        <div className="grid max-w-md grid-cols-3 gap-2 sm:gap-2.5">
           {[
             { value: 'light', label: 'Light', icon: Sun },
             { value: 'dark', label: 'Dark', icon: Moon },
@@ -46,7 +46,7 @@ export function SettingsTab({ onLogout }: SettingsTabProps) {
                 type="button"
                 onClick={() => setTheme(opt.value)}
                 className={cn(
-                  'flex flex-col items-center gap-2 rounded-2xl border p-4 text-sm font-medium transition-all',
+                  'flex flex-col items-center gap-1.5 rounded-2xl border p-3 text-xs font-medium transition-all sm:gap-2 sm:p-4 sm:text-sm',
                   active
                     ? 'border-primary bg-primary-soft text-primary shadow-sm'
                     : 'border-border bg-background hover:bg-secondary'

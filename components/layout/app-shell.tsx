@@ -15,15 +15,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const isAuthPage = pathname === '/login' || pathname === '/register';
 
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
+    <div
+      className={cn(
+        'flex min-h-[100dvh] flex-col bg-background text-foreground',
+        inWorkspace && 'pb-[4.5rem] md:pb-0'
+      )}
+    >
       <Navbar />
       <WorkspaceNavBar />
-      <main
-        className={cn(
-          'flex-1',
-          inWorkspace && 'pb-20 md:pb-8'
-        )}
-      >
+      <main className="flex-1">
         <ErrorBoundary>{children}</ErrorBoundary>
       </main>
       {!isAuthPage && <Footer />}

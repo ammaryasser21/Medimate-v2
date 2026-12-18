@@ -144,14 +144,14 @@ export function ChatWorkspace() {
   };
 
   return (
-    <div className="container max-w-5xl py-6 sm:py-8">
+    <div className="container max-w-5xl py-4 sm:py-8">
       <PageHeader
         eyebrow="24/7 AI Care Companion"
         title="Ask Doctor AI"
         description="Have a calm, clear conversation about symptoms, prescriptions, lab numbers, or wellness habits."
         icon={StethoscopePulseIcon}
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Button
               type="button"
               variant="outline"
@@ -179,11 +179,11 @@ export function ChatWorkspace() {
         }
       />
 
-      <Card className="clinical-surface flex h-[calc(100vh-19rem)] min-h-[480px] flex-col overflow-hidden rounded-3xl">
+      <Card className="clinical-surface flex h-[calc(100dvh-15rem)] min-h-[400px] max-h-[760px] flex-col overflow-hidden rounded-2xl sm:h-[calc(100dvh-17.5rem)] sm:min-h-[460px] sm:rounded-3xl">
         {/* Conversation Stream */}
         <div
           ref={scrollContainerRef}
-          className="custom-scrollbar flex-1 space-y-4 overflow-y-auto p-4 sm:p-6"
+          className="custom-scrollbar flex-1 space-y-3.5 overflow-y-auto p-3.5 sm:space-y-4 sm:p-6"
         >
           {messages.map((msg) => {
             const isUser = msg.type === 'user';
@@ -198,7 +198,7 @@ export function ChatWorkspace() {
               >
                 <div
                   className={cn(
-                    'flex max-w-[90%] items-start gap-3 rounded-2xl px-4 py-3 sm:max-w-[78%]',
+                    'flex max-w-[94%] items-start gap-2.5 rounded-2xl px-3.5 py-2.5 sm:max-w-[80%] sm:gap-3 sm:px-4 sm:py-3',
                     isUser
                       ? 'bg-primary text-primary-foreground shadow-sm'
                       : msg.isError
@@ -351,12 +351,12 @@ export function ChatWorkspace() {
 
           {/* Suggested Prompts & Quick Actions */}
           {showSuggestions && (
-            <div className="space-y-4 rounded-2xl border border-border/70 bg-background/70 p-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="space-y-3.5 rounded-2xl border border-border/70 bg-background/70 p-3.5 sm:space-y-4 sm:p-4">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                   Suggested Topics
                 </span>
-                <div className="flex flex-wrap gap-1">
+                <div className="flex items-center gap-1 overflow-x-auto pb-0.5 scrollbar-none">
                   {(['general', 'diagnosis', 'medication', 'lifestyle'] as ChatCategory[]).map(
                     (cat) => (
                       <Button
@@ -423,7 +423,7 @@ export function ChatWorkspace() {
                     <FormControl>
                       <Input
                         placeholder="Ask about symptoms, medications, or lab results..."
-                        className="h-11 rounded-full bg-secondary/50 px-4 text-sm focus-visible:ring-primary"
+                        className="h-11 rounded-full bg-secondary/50 px-4 text-base focus-visible:ring-primary sm:text-sm"
                         disabled={isPending}
                         {...field}
                       />

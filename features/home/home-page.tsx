@@ -87,21 +87,21 @@ export function HomePageView() {
           className="pointer-events-none absolute -bottom-24 -left-24 h-[340px] w-[340px] rounded-full bg-clinical-info/10 blur-3xl"
         />
 
-        <div className="container relative py-14 sm:py-20 lg:py-24">
-          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="container relative py-10 sm:py-16 lg:py-24">
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
             {/* Left Copy */}
-            <div className="space-y-6 lg:col-span-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-card px-3.5 py-1.5 text-xs font-semibold text-primary shadow-soft">
-                <span className="h-2 w-2 rounded-full bg-clinical-safe" />
+            <div className="min-w-0 space-y-5 sm:space-y-6 lg:col-span-6">
+              <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-primary/20 bg-card px-3 py-1.5 text-xs font-semibold text-primary shadow-soft sm:px-3.5">
+                <span className="h-2 w-2 shrink-0 rounded-full bg-clinical-safe" />
                 <span>Calm, Patient-Centered Medical Companion</span>
               </div>
 
-              <h1 className="font-heading text-4xl font-bold leading-[1.12] tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem]">
+              <h1 className="font-heading text-[1.75rem] font-bold leading-[1.2] tracking-tight text-foreground sm:text-4xl lg:text-[3rem] lg:leading-[1.14]">
                 Understand your health with{' '}
                 <span className="text-primary">calm clinical clarity</span>
               </h1>
 
-              <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              <p className="max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base lg:text-lg">
                 Medimate turns confusing prescriptions, lab reports, and medication
                 questions into clear, reassuring guidance—designed from the ground
                 up for patient comfort and safety.
@@ -110,63 +110,63 @@ export function HomePageView() {
               <div className="flex flex-col gap-3 pt-1 sm:flex-row">
                 <Button
                   size="lg"
-                  className="h-12 gap-2 rounded-full px-7 text-base shadow-soft"
+                  className="h-12 w-full gap-2 rounded-full px-6 text-sm shadow-soft sm:w-auto sm:px-7 sm:text-base"
                   asChild
                 >
                   <Link href="/chatbot">
                     Ask Doctor AI
-                    <ArrowRight className="h-4 w-4" />
+                    <ArrowRight className="h-4 w-4 shrink-0" />
                   </Link>
                 </Button>
                 <Button
                   size="lg"
                   variant="outline"
-                  className="h-12 gap-2 rounded-full bg-card px-6 text-base"
+                  className="h-12 w-full gap-2 rounded-full bg-card px-6 text-sm sm:w-auto sm:text-base"
                   asChild
                 >
                   <Link href="/prescription">
-                    <RxScanIcon size={18} className="text-primary" />
+                    <RxScanIcon size={18} className="shrink-0 text-primary" />
                     Scan a Prescription
                   </Link>
                 </Button>
               </div>
 
-              <div className="grid grid-cols-3 gap-4 border-t border-border/80 pt-6">
-                <div>
-                  <div className="tabular-clinical font-heading text-2xl font-bold text-foreground">
+              <div className="grid grid-cols-3 gap-2.5 border-t border-border/80 pt-5 sm:gap-4 sm:pt-6">
+                <div className="min-w-0">
+                  <div className="tabular-clinical font-heading text-lg font-bold text-foreground sm:text-2xl">
                     24/7
                   </div>
-                  <div className="text-xs text-muted-foreground">
+                  <div className="text-[11px] leading-snug text-muted-foreground sm:text-xs">
                     AI Care Guidance
                   </div>
                 </div>
-                <div>
-                  <div className="tabular-clinical font-heading text-2xl font-bold text-foreground">
+                <div className="min-w-0">
+                  <div className="tabular-clinical font-heading text-lg font-bold text-foreground sm:text-2xl">
                     5 Tools
                   </div>
-                  <div className="text-xs text-muted-foreground">
+                  <div className="text-[11px] leading-snug text-muted-foreground sm:text-xs">
                     Unified Care Suite
                   </div>
                 </div>
-                <div>
-                  <div className="tabular-clinical font-heading text-2xl font-bold text-foreground">
+                <div className="min-w-0">
+                  <div className="tabular-clinical font-heading text-lg font-bold text-foreground sm:text-2xl">
                     100%
                   </div>
-                  <div className="text-xs text-muted-foreground">
-                    Patient Comfort Focus
+                  <div className="text-[11px] leading-snug text-muted-foreground sm:text-xs">
+                    Patient Comfort
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Right Interactive Clinical Preview Card */}
-            <div className="lg:col-span-6">
-              <div className="clinical-surface relative rounded-3xl p-5 sm:p-7">
-                <div className="flex items-center justify-between border-b border-border/70 pb-4">
-                  <div className="flex items-center gap-2.5">
-                    <MedimateBrandMark size={30} />
-                    <div>
-                      <div className="font-heading text-sm font-semibold">
+            <div className="min-w-0 lg:col-span-6">
+              <div className="clinical-surface relative rounded-3xl p-4 sm:p-7">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 pb-4">
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <MedimateBrandMark size={30} className="shrink-0" />
+                    <div className="min-w-0">
+                      <div className="truncate font-heading text-sm font-semibold">
                         Patient Care Snapshot
                       </div>
                       <div className="text-xs text-muted-foreground">
@@ -174,22 +174,22 @@ export function HomePageView() {
                       </div>
                     </div>
                   </div>
-                  <Badge className="rounded-full border-clinical-safe/30 bg-clinical-safe-soft text-clinical-safe hover:bg-clinical-safe-soft">
+                  <Badge className="shrink-0 rounded-full border-clinical-safe/30 bg-clinical-safe-soft text-clinical-safe hover:bg-clinical-safe-soft">
                     All Systems Calm
                   </Badge>
                 </div>
 
-                <div className="mt-5 space-y-3.5">
+                <div className="mt-4 space-y-3 sm:mt-5 sm:space-y-3.5">
                   <Link
                     href="/medical-tests"
-                    className="group block rounded-2xl border border-border/70 bg-background/70 p-4 transition-all hover:border-primary/40 hover:bg-card"
+                    className="group block rounded-2xl border border-border/70 bg-background/70 p-3.5 transition-all hover:border-primary/40 hover:bg-card sm:p-4"
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2.5">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-soft text-primary">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex min-w-0 items-center gap-2.5">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
                           <LabVialIcon size={18} />
                         </div>
-                        <div>
+                        <div className="min-w-0">
                           <div className="text-sm font-semibold">
                             Hemoglobin (Hb)
                           </div>
@@ -198,7 +198,7 @@ export function HomePageView() {
                           </div>
                         </div>
                       </div>
-                      <span className="tabular-clinical rounded-full bg-clinical-safe-soft px-2.5 py-1 text-xs font-semibold text-clinical-safe">
+                      <span className="tabular-clinical shrink-0 rounded-full bg-clinical-safe-soft px-2.5 py-1 text-xs font-semibold text-clinical-safe">
                         13.4 g/dL • Normal
                       </span>
                     </div>
@@ -209,14 +209,14 @@ export function HomePageView() {
 
                   <Link
                     href="/drug-interactions"
-                    className="group block rounded-2xl border border-border/70 bg-background/70 p-4 transition-all hover:border-primary/40 hover:bg-card"
+                    className="group block rounded-2xl border border-border/70 bg-background/70 p-3.5 transition-all hover:border-primary/40 hover:bg-card sm:p-4"
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-2.5">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-clinical-caution-soft text-clinical-caution">
+                      <div className="flex min-w-0 items-center gap-2.5">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-clinical-caution-soft text-clinical-caution">
                           <MoleculeShieldIcon size={18} />
                         </div>
-                        <div>
+                        <div className="min-w-0">
                           <div className="text-sm font-semibold">
                             Medication Safety Guard
                           </div>
@@ -225,16 +225,16 @@ export function HomePageView() {
                           </div>
                         </div>
                       </div>
-                      <ArrowRight className="mt-1 h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
+                      <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
                     </div>
                   </Link>
 
                   <Link
                     href="/chatbot"
-                    className="group block rounded-2xl border border-primary/20 bg-primary-soft/50 p-4 transition-all hover:border-primary/45"
+                    className="group block rounded-2xl border border-primary/20 bg-primary-soft/50 p-3.5 transition-all hover:border-primary/45 sm:p-4"
                   >
                     <div className="flex items-center gap-2.5">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
                         <StethoscopePulseIcon size={18} />
                       </div>
                       <div className="min-w-0 flex-1">
@@ -256,21 +256,21 @@ export function HomePageView() {
       </section>
 
       {/* Complete Clinical Suite */}
-      <section className="container py-16 sm:py-20">
+      <section className="container py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-wider text-primary">
             Everything in One Calm Place
           </p>
-          <h2 className="mt-2 font-heading text-3xl font-bold tracking-tight sm:text-4xl">
+          <h2 className="mt-2 font-heading text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
             Your Personal Care Toolkit
           </h2>
-          <p className="mt-3 text-base text-muted-foreground">
+          <p className="mt-3 text-sm text-muted-foreground sm:text-base">
             Every feature is organized around clear patient workflows—no clutter,
             no guesswork, and fast clinical answers when you need them.
           </p>
         </div>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
           {CLINICAL_ROUTES.map((tool) => {
             const Icon = tool.icon;
             return (
@@ -301,14 +301,14 @@ export function HomePageView() {
       </section>
 
       {/* Patient Comfort & Architecture Pillars */}
-      <section className="border-y border-border/70 bg-secondary/45 py-16 sm:py-20">
+      <section className="border-y border-border/70 bg-secondary/45 py-12 sm:py-16 lg:py-20">
         <div className="container">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
             <div className="space-y-4 lg:col-span-5">
               <p className="text-xs font-semibold uppercase tracking-wider text-primary">
                 Designed Around Patient Comfort
               </p>
-              <h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">
+              <h2 className="font-heading text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
                 Healthcare software that lowers anxiety instead of raising it
               </h2>
               <p className="text-base leading-relaxed text-muted-foreground">
@@ -356,17 +356,17 @@ export function HomePageView() {
       </section>
 
       {/* Clinician Voices */}
-      <section className="container py-16 sm:py-20">
+      <section className="container py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-wider text-primary">
             Trusted Perspectives
           </p>
-          <h2 className="mt-2 font-heading text-3xl font-bold tracking-tight sm:text-4xl">
+          <h2 className="mt-2 font-heading text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
             Appreciated by Clinicians & Patients
           </h2>
         </div>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
+        <div className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
           {TESTIMONIALS.map((t) => (
             <Card
               key={t.name}
@@ -392,13 +392,13 @@ export function HomePageView() {
       </section>
 
       {/* Final Calm CTA */}
-      <section className="container pb-16 sm:pb-20">
-        <div className="clinical-gradient overflow-hidden rounded-3xl px-6 py-12 text-center text-white shadow-elevated sm:px-12 sm:py-16">
+      <section className="container pb-12 sm:pb-16 lg:pb-20">
+        <div className="clinical-gradient overflow-hidden rounded-3xl px-5 py-10 text-center text-white shadow-elevated sm:px-12 sm:py-16">
           <div className="mx-auto max-w-2xl space-y-5">
-            <h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">
+            <h2 className="font-heading text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
               Ready for calmer, clearer health management?
             </h2>
-            <p className="text-base text-white/85">
+            <p className="text-sm text-white/85 sm:text-base">
               Start immediately with any clinical tool, or create your personal
               health profile to save prescriptions and lab reports securely.
             </p>
@@ -406,7 +406,7 @@ export function HomePageView() {
               <Button
                 size="lg"
                 variant="secondary"
-                className="h-12 rounded-full bg-white px-7 font-semibold text-primary hover:bg-white/90"
+                className="h-12 w-full rounded-full bg-white px-7 font-semibold text-primary hover:bg-white/90 sm:w-auto"
                 asChild
               >
                 <Link href="/register">Create Patient Account</Link>
@@ -414,7 +414,7 @@ export function HomePageView() {
               <Button
                 size="lg"
                 variant="outline"
-                className="h-12 rounded-full border-white/30 bg-white/10 px-7 font-semibold text-white hover:bg-white/20 hover:text-white"
+                className="h-12 w-full rounded-full border-white/30 bg-white/10 px-7 font-semibold text-white hover:bg-white/20 hover:text-white sm:w-auto"
                 asChild
               >
                 <Link href="/drug-interactions">Try Drug Safety Checker</Link>

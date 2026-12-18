@@ -65,7 +65,7 @@ export function FileDropzone({
         onDragLeave={() => setIsDragging(false)}
         onDrop={handleDrop}
         className={cn(
-          'flex min-h-[340px] w-full min-w-0 flex-col items-center justify-center rounded-xl border-2 border-dashed p-5 transition-colors sm:min-h-[390px] sm:p-6',
+          'flex min-h-[260px] w-full min-w-0 flex-col items-center justify-center rounded-xl border-2 border-dashed p-4 transition-colors sm:min-h-[340px] sm:p-6 lg:min-h-[390px]',
           isDragging
             ? 'border-primary bg-primary-soft/50'
             : 'border-border bg-background/60'
@@ -167,8 +167,8 @@ export function FileDropzone({
             </div>
 
             {highlights && highlights.length > 0 && (
-              <div className="mt-7 w-full border-t border-border/70 pt-5">
-                <div className="grid grid-cols-2 gap-2.5 text-left">
+              <div className="mt-6 w-full border-t border-border/70 pt-4 sm:mt-7 sm:pt-5">
+                <div className="grid grid-cols-1 gap-2 text-left sm:grid-cols-2 sm:gap-2.5">
                   {highlights.map((item, idx) => {
                     const ItemIcon = item.icon;
                     return (

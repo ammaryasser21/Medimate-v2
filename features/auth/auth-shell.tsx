@@ -19,10 +19,10 @@ export function AuthShell({
   children,
 }: AuthShellProps) {
   return (
-    <div className="container flex min-h-[calc(100vh-4.5rem)] items-center justify-center py-8 sm:py-12">
+    <div className="container flex min-h-[calc(100dvh-4.5rem)] items-center justify-center py-6 sm:py-12">
       <div className="clinical-surface grid w-full max-w-5xl overflow-hidden rounded-3xl lg:grid-cols-12">
         {/* Form Side */}
-        <div className="flex flex-col justify-center p-6 sm:p-10 lg:col-span-7">
+        <div className="flex flex-col justify-center p-5 sm:p-10 lg:col-span-7">
           <div className="mx-auto w-full max-w-md space-y-6">
             <div className="space-y-2">
               <Link href="/" className="inline-flex items-center gap-2">

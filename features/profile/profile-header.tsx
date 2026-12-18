@@ -40,17 +40,17 @@ export function ProfileHeader({
 
   return (
     <Card className="clinical-surface overflow-hidden rounded-3xl">
-      <div className="clinical-gradient p-6 text-white sm:p-8">
-        <div className="flex flex-col items-center gap-5 sm:flex-row sm:items-center">
-          <div className="relative">
-            <Avatar className="h-24 w-24 border-4 border-white/25 shadow-md">
+      <div className="clinical-gradient p-5 text-white sm:p-8">
+        <div className="flex flex-col items-center gap-5 md:flex-row md:items-center">
+          <div className="relative shrink-0">
+            <Avatar className="h-20 w-20 border-4 border-white/25 shadow-md sm:h-24 sm:w-24">
               {isSafeImageDataUrl(user.profileImage) && (
                 <AvatarImage
                   src={user.profileImage}
                   alt={user.username || 'Patient avatar'}
                 />
               )}
-              <AvatarFallback className="bg-white/15 font-heading text-2xl font-bold text-white">
+              <AvatarFallback className="bg-white/15 font-heading text-xl font-bold text-white sm:text-2xl">
                 {initials}
               </AvatarFallback>
             </Avatar>
@@ -72,9 +72,9 @@ export function ProfileHeader({
             </label>
           </div>
 
-          <div className="flex-1 text-center sm:text-left">
-            <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
-              <h2 className="font-heading text-2xl font-bold">
+          <div className="min-w-0 flex-1 text-center md:text-left">
+            <div className="flex flex-wrap items-center justify-center gap-2 md:justify-start">
+              <h2 className="break-words font-heading text-xl font-bold sm:text-2xl">
                 {user.username || 'Patient'}
               </h2>
               {isDemoSession && (
@@ -84,11 +84,11 @@ export function ProfileHeader({
                 </Badge>
               )}
             </div>
-            <p className="mt-0.5 text-sm text-white/85">{user.email}</p>
+            <p className="mt-0.5 break-all text-xs text-white/85 sm:text-sm">{user.email}</p>
 
-            <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs sm:justify-start">
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs md:justify-start">
               <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1">
-                <Clock className="h-3 w-3" />
+                <Clock className="h-3 w-3 shrink-0" />
                 Member since {memberYear}
               </span>
               <span className="tabular-clinical rounded-full bg-white/15 px-3 py-1">
@@ -100,7 +100,7 @@ export function ProfileHeader({
             </div>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-2">
+          <div className="flex w-full flex-wrap justify-center gap-2 md:w-auto md:shrink-0 md:justify-end">
             <Button
               type="button"
               variant="secondary"

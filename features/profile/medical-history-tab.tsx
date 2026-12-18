@@ -67,7 +67,7 @@ export function MedicalHistoryTab({
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-3 md:flex-row md:items-center">
         <div className="flex items-center gap-2">
           <h3 className="font-heading text-lg font-semibold">Saved Records</h3>
           <Badge variant="secondary" className="tabular-clinical rounded-full">
@@ -76,13 +76,13 @@ export function MedicalHistoryTab({
         </div>
 
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-          <div className="relative">
+          <div className="relative flex-1 sm:flex-initial">
             <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
             <Input
               placeholder="Search records or medicines..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="h-9 w-full rounded-full pl-9 sm:w-60"
+              className="h-9 w-full rounded-full pl-9 sm:w-56 lg:w-60"
             />
           </div>
 
@@ -91,15 +91,16 @@ export function MedicalHistoryTab({
             onValueChange={(v) =>
               setFilterType(v as 'all' | 'prescription' | 'medical-test')
             }
+            className="w-full sm:w-auto"
           >
-            <TabsList className="h-9 rounded-full">
-              <TabsTrigger value="all" className="rounded-full text-xs">
+            <TabsList className="grid h-9 w-full grid-cols-3 rounded-full sm:inline-flex sm:w-auto">
+              <TabsTrigger value="all" className="rounded-full px-2 text-xs sm:px-3">
                 All
               </TabsTrigger>
-              <TabsTrigger value="prescription" className="rounded-full text-xs">
+              <TabsTrigger value="prescription" className="rounded-full px-2 text-xs sm:px-3">
                 Prescriptions
               </TabsTrigger>
-              <TabsTrigger value="medical-test" className="rounded-full text-xs">
+              <TabsTrigger value="medical-test" className="rounded-full px-2 text-xs sm:px-3">
                 Lab Tests
               </TabsTrigger>
             </TabsList>
@@ -149,7 +150,7 @@ export function MedicalHistoryTab({
                 key={item.id}
                 className="clinical-surface overflow-hidden rounded-2xl"
               >
-                <div className="flex items-center justify-between gap-3 bg-secondary/45 px-4 py-3.5 sm:px-5">
+                <div className="flex items-center justify-between gap-2 bg-secondary/45 px-3.5 py-3 sm:gap-3 sm:px-5 sm:py-3.5">
                   <button
                     type="button"
                     onClick={() => setExpandedItemId(isOpen ? null : item.id)}

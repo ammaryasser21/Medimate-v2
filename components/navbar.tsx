@@ -27,14 +27,14 @@ export default function Navbar() {
         aria-label="Primary navigation"
         className="container flex h-16 items-center justify-between gap-3"
       >
-        <div className="flex items-center gap-6">
+        <div className="flex min-w-0 items-center gap-4 xl:gap-6">
           <Link
             href="/"
-            className="flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="flex shrink-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <MedimateBrandMark size={34} />
             <div className="flex flex-col leading-none">
-              <span className="font-brand text-lg font-bold tracking-tight text-foreground">
+              <span className="font-brand text-base font-bold tracking-tight text-foreground sm:text-lg">
                 Medimate
               </span>
               <span className="hidden text-[10px] font-medium tracking-wide text-muted-foreground sm:block">
@@ -45,7 +45,7 @@ export default function Navbar() {
 
           {/* Editorial links on Landing/Auth pages (when Workspace bar is hidden) */}
           {!inWorkspace && (
-            <div className="hidden items-center gap-1 lg:flex">
+            <div className="hidden items-center gap-1 xl:flex">
               {CLINICAL_ROUTES.slice(0, 5).map((route) => {
                 const Icon = route.icon;
                 return (
@@ -53,11 +53,11 @@ export default function Navbar() {
                     key={route.href}
                     href={route.href}
                     className={cn(
-                      'flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground',
+                      'flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground',
                       pathname === route.href && 'bg-secondary text-primary'
                     )}
                   >
-                    <Icon size={15} className="text-primary/80" />
+                    <Icon size={15} className="shrink-0 text-primary/80" />
                     <span>{route.shortLabel}</span>
                   </Link>
                 );
@@ -74,19 +74,22 @@ export default function Navbar() {
             <AuthButtons />
           </div>
 
-          {/* Mobile Drawer */}
+          {/* Mobile & Tablet Drawer */}
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
               <Button
                 variant="ghost"
                 size="icon"
-                className="h-9 w-9 rounded-full md:hidden"
+                className={cn(
+                  'h-9 w-9 shrink-0 rounded-full',
+                  inWorkspace ? 'md:hidden' : 'xl:hidden'
+                )}
                 aria-label="Open navigation menu"
               >
                 <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[320px] p-0 sm:w-[360px]">
+            <SheetContent side="right" className="w-[88vw] max-w-[360px] p-0">
               <div className="flex h-full flex-col">
                 <div className="flex items-center gap-2.5 border-b px-5 py-4">
                   <MedimateBrandMark size={30} />

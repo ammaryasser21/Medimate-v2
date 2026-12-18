@@ -163,7 +163,7 @@ export function PrescriptionWorkspace() {
   };
 
   return (
-    <div className="container max-w-6xl py-6 sm:py-8">
+    <div className="container max-w-6xl py-4 sm:py-8">
       <PageHeader
         eyebrow="Smart Rx Reader"
         title="Scan Prescription"
@@ -208,7 +208,7 @@ export function PrescriptionWorkspace() {
 
         {/* Results Column */}
         <div className="min-w-0 lg:col-span-7">
-          <Card className="clinical-surface flex min-h-[390px] flex-col rounded-2xl p-4 sm:p-6">
+          <Card className="clinical-surface flex min-h-[260px] flex-col rounded-2xl p-4 sm:p-6 lg:min-h-[390px]">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-border/70 pb-4">
               <div className="flex items-center gap-2">
                 <FileText className="h-5 w-5 text-primary" />

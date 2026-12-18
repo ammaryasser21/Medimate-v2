@@ -4,9 +4,9 @@
 
 @layer base {
   :root {
-    --font-brand: 'Comfortaa', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-brand: 'Comfortaa', system-ui, -apple-system, sans-serif;
+    --font-heading: 'Comfortaa', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Comfortaa', system-ui, -apple-system, sans-serif;
 
     /* Calm Clinical Teal & Warm Ivory Palette */
     --background: 156 26% 97%;
@@ -131,13 +131,14 @@
 
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
     @apply bg-background text-foreground font-sans leading-relaxed;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, h5, h6 {

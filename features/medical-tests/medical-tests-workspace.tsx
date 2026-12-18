@@ -158,7 +158,7 @@ export function MedicalTestsWorkspace() {
   };
 
   return (
-    <div className="container max-w-6xl py-6 sm:py-8">
+    <div className="container max-w-6xl py-4 sm:py-8">
       <PageHeader
         eyebrow="Visual Biomarker Insights"
         title="Medical Test Analysis"
@@ -201,8 +201,8 @@ export function MedicalTestsWorkspace() {
 
         {/* Summary Column */}
         <div className="min-w-0 lg:col-span-6">
-          <Card className="clinical-surface flex min-h-[390px] flex-col rounded-2xl p-5 sm:p-6">
-            <div className="mb-4 flex items-center justify-between gap-2 border-b border-border/70 pb-4">
+          <Card className="clinical-surface flex min-h-[260px] flex-col rounded-2xl p-4 sm:p-6 lg:min-h-[390px]">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-border/70 pb-4">
               <div className="flex items-center gap-2">
                 <Activity className="h-5 w-5 text-primary" />
                 <h2 className="font-heading text-lg font-semibold">
@@ -221,30 +221,30 @@ export function MedicalTestsWorkspace() {
             ) : results ? (
               <div className="flex flex-1 flex-col space-y-5">
                 {/* Counts */}
-                <div className="grid grid-cols-3 gap-3">
-                  <div className="rounded-2xl border border-clinical-safe/25 bg-clinical-safe-soft p-3.5 text-center">
-                    <div className="tabular-clinical font-heading text-2xl font-bold text-clinical-safe">
+                <div className="grid grid-cols-3 gap-2 sm:gap-3">
+                  <div className="rounded-2xl border border-clinical-safe/25 bg-clinical-safe-soft p-2.5 text-center sm:p-3.5">
+                    <div className="tabular-clinical font-heading text-xl font-bold text-clinical-safe sm:text-2xl">
                       {summary.normal}
                     </div>
-                    <div className="mt-0.5 text-xs font-medium text-clinical-safe">
+                    <div className="mt-0.5 text-[11px] font-medium text-clinical-safe sm:text-xs">
                       Normal
                     </div>
                   </div>
-                  <div className="rounded-2xl border border-clinical-critical/25 bg-clinical-critical-soft p-3.5 text-center">
-                    <div className="tabular-clinical font-heading text-2xl font-bold text-clinical-critical">
+                  <div className="rounded-2xl border border-clinical-critical/25 bg-clinical-critical-soft p-2.5 text-center sm:p-3.5">
+                    <div className="tabular-clinical font-heading text-xl font-bold text-clinical-critical sm:text-2xl">
                       {summary.high}
                     </div>
-                    <div className="mt-0.5 flex items-center justify-center gap-1 text-xs font-medium text-clinical-critical">
-                      <TrendingUp className="h-3 w-3" />
+                    <div className="mt-0.5 flex items-center justify-center gap-1 text-[11px] font-medium text-clinical-critical sm:text-xs">
+                      <TrendingUp className="h-3 w-3 shrink-0" />
                       High
                     </div>
                   </div>
-                  <div className="rounded-2xl border border-clinical-info/25 bg-clinical-info-soft p-3.5 text-center">
-                    <div className="tabular-clinical font-heading text-2xl font-bold text-clinical-info">
+                  <div className="rounded-2xl border border-clinical-info/25 bg-clinical-info-soft p-2.5 text-center sm:p-3.5">
+                    <div className="tabular-clinical font-heading text-xl font-bold text-clinical-info sm:text-2xl">
                       {summary.low}
                     </div>
-                    <div className="mt-0.5 flex items-center justify-center gap-1 text-xs font-medium text-clinical-info">
-                      <TrendingDown className="h-3 w-3" />
+                    <div className="mt-0.5 flex items-center justify-center gap-1 text-[11px] font-medium text-clinical-info sm:text-xs">
+                      <TrendingDown className="h-3 w-3 shrink-0" />
                       Low
                     </div>
                   </div>
@@ -327,8 +327,8 @@ export function MedicalTestsWorkspace() {
               Detailed Biomarker Breakdown
             </h2>
 
-            <Tabs value={activeTab} onValueChange={setActiveTab}>
-              <TabsList className="flex h-auto flex-wrap justify-start gap-1 rounded-xl bg-secondary/70 p-1">
+            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full sm:w-auto">
+              <TabsList className="flex h-auto w-full flex-nowrap justify-start gap-1 overflow-x-auto rounded-xl bg-secondary/70 p-1 scrollbar-none sm:w-auto sm:flex-wrap">
                 <TabsTrigger value="all" className="rounded-lg text-xs">
                   All ({results.length})
                 </TabsTrigger>
